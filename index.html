@@ -1,0 +1,3831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Bank Egypt (MBE) — Transformation Project Delivery Dashboard</title>
+<style>
+  :root {
+    --navy: #11283B;
+    --navy-light: #1B3B56;
+    --teal: #117785;
+    --teal-soft: #E6F2F4;
+    --h2-blue: #255880;
+    --h3-neutral: #6B7B8C;
+    --setup-grey: #8E9AA6;
+    --bg: #F3F6F7;
+    --panel: #FFFFFF;
+    --green: #198754;
+    --green-soft: #E8F5EE;
+    --amber: #B7791F;
+    --amber-soft: #FDF5E6;
+    --red: #C0392B;
+    --red-soft: #FDECEA;
+    --neutral-soft: #EEF2F5;
+    --text-primary: #14222E;
+    --text-secondary: #536473;
+    --text-muted: #7B8A97;
+    --border: #DCE3E8;
+    --border-strong: #C5D0D8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.4;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .top-header {
+    background-color: var(--navy);
+    color: #FFFFFF;
+    padding: 11px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--teal);
+  }
+
+  .header-left h1 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+  }
+
+  .header-left .bank-name {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9BB4C7;
+    margin-bottom: 1px;
+  }
+
+  .period-badge {
+    background-color: var(--teal);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 3px;
+  }
+
+  /* Filter Bar */
+  .filter-bar {
+    background-color: var(--panel);
+    padding: 8px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .filter-group-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .filter-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .filter-item label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .filter-item select {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-primary);
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 4px 26px 4px 8px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311283B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+    background-size: 13px;
+    min-width: 135px;
+  }
+
+  .filter-item.view-select select {
+    border-color: var(--teal);
+    background-color: #F7FBFC;
+    font-weight: 600;
+    color: var(--navy);
+    min-width: 220px;
+  }
+
+  select:focus,
+  button:focus,
+  [tabindex="0"]:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  .btn-reset {
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--navy);
+    background-color: #EEF2F5;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+
+  .btn-reset:hover {
+    background-color: #E1E7EC;
+  }
+
+  .filter-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .status-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot.green { background-color: var(--green); }
+  .dot.amber { background-color: var(--amber); }
+  .dot.red { background-color: var(--red); }
+  .dot.grey { background-color: var(--setup-grey); }
+
+  .btn-method {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    background-color: #F7FBFC;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    padding: 4px 9px;
+    cursor: pointer;
+  }
+
+  .btn-method:hover {
+    background-color: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  /* Main Container */
+  .dashboard-container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 12px 24px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .view-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .active-view-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .scope-note {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+
+  /* Grids */
+  .kpi-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+
+  .kpi-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .mid-grid-overview {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 12px;
+  }
+
+  .mid-grid-rid {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 12px;
+  }
+
+  .mid-grid-brb {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .bottom-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* Panels */
+  .panel {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .panel-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .panel-tag {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Secondary Sub-Tab Strip */
+  .subtab-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .subtab-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .subtab-btn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: #F4F7F9;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 5px 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .subtab-btn:hover {
+    background-color: #E8EEF2;
+    color: var(--navy);
+  }
+
+  .subtab-btn.active {
+    background-color: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+  }
+
+  .subtab-count {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .subtab-btn:not(.active) .subtab-count {
+    background-color: #E1E7EC;
+    color: var(--navy);
+  }
+
+  /* KPI Cards */
+  .kpi-card {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal);
+    border-radius: 4px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+
+  .kpi-card:hover {
+    background-color: #FAFCFD;
+    border-color: var(--teal);
+  }
+
+  .kpi-card.status-green { border-top-color: var(--green); }
+  .kpi-card.status-amber { border-top-color: var(--amber); }
+  .kpi-card.status-red { border-top-color: var(--red); }
+  .kpi-card.status-neutral { border-top-color: var(--teal); }
+
+  .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .kpi-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+
+  .status-pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .status-pill.green { background-color: var(--green-soft); color: var(--green); }
+  .status-pill.amber { background-color: var(--amber-soft); color: var(--amber); }
+  .status-pill.red { background-color: var(--red-soft); color: var(--red); }
+  .status-pill.grey,
+  .status-pill.neutral { background-color: var(--neutral-soft); color: var(--text-secondary); }
+
+  .kpi-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 2px 0 4px;
+  }
+
+  .kpi-value.compact-text {
+    font-size: 17px;
+  }
+
+  .kpi-value .unit {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-left: 2px;
+  }
+
+  .kpi-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+  }
+
+  .kpi-bottom {
+    border-top: 1px solid #EEF2F5;
+    padding-top: 4px;
+    margin-top: auto;
+    font-size: 10.5px;
+    color: var(--text-secondary);
+  }
+
+  .kpi-bottom.warn {
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  .kpi-bottom.crit {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  /* Gate Timeline Strip */
+  .gate-timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .gate-card {
+    background-color: #F9FBFC;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--setup-grey);
+    border-radius: 3px;
+    padding: 8px 10px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .gate-card:hover {
+    background-color: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  .gate-card.elapsed-overdue {
+    border-left-color: var(--red);
+    background-color: #FFFDFD;
+  }
+
+  .gate-card.current-gate {
+    border: 1.5px solid var(--amber);
+    border-left: 4px solid var(--amber);
+    background-color: #FFFDF9;
+  }
+
+  .gate-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .gate-id {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .gate-decision {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .gate-note {
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+
+  /* Interactive List / Exception / Action Buttons */
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .item-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    background-color: #F9FBFC;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--navy);
+    border-radius: 3px;
+    padding: 7px 10px;
+    cursor: pointer;
+    gap: 10px;
+  }
+
+  .item-btn:hover {
+    background-color: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  .item-btn.tone-amber { border-left-color: var(--amber); }
+  .item-btn.tone-red { border-left-color: var(--red); }
+  .item-btn.tone-teal { border-left-color: var(--teal); }
+  .item-btn.tone-grey { border-left-color: var(--setup-grey); }
+
+  .item-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .item-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .item-chevron {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    flex-shrink: 0;
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .data-table th {
+    background-color: #F4F7F9;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1.5px solid var(--border-strong);
+    white-space: nowrap;
+  }
+
+  .data-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .data-table th.sortable:hover {
+    background-color: #E8EEF2;
+  }
+
+  .data-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    color: var(--text-primary);
+  }
+
+  .data-table tr.clickable-row {
+    cursor: pointer;
+  }
+
+  .data-table tr.clickable-row:hover {
+    background-color: #F5FAFB;
+  }
+
+  .data-table tr.highlight-row {
+    background-color: #FFFDF8;
+  }
+
+  .prog-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 96px;
+  }
+
+  .prog-track {
+    flex: 1;
+    height: 7px;
+    background-color: #E9EFF2;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .prog-fill {
+    height: 100%;
+    background-color: var(--teal);
+  }
+
+  .prog-fill.green { background-color: var(--green); }
+  .prog-fill.amber { background-color: var(--amber); }
+  .prog-fill.red { background-color: var(--red); }
+  .prog-fill.grey { background-color: var(--setup-grey); }
+
+  .prog-num {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--navy);
+    width: 34px;
+    text-align: right;
+  }
+
+  .horizon-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: #FFFFFF;
+  }
+  .horizon-badge.H1 { background-color: var(--teal); }
+  .horizon-badge.H2 { background-color: var(--h2-blue); }
+  .horizon-badge.H3 { background-color: var(--h3-neutral); }
+  .horizon-badge.Setup { background-color: var(--setup-grey); }
+
+  .banner-callout {
+    margin-top: 8px;
+    padding: 7px 10px;
+    background-color: var(--amber-soft);
+    border-left: 3px solid var(--amber);
+    font-size: 11.5px;
+    color: #6F470E;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .gantt-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .swatch {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    vertical-align: -1px;
+    margin-right: 4px;
+  }
+
+  .btn-inline {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    background: #FFFFFF;
+    border: 1px solid var(--teal);
+    border-radius: 3px;
+    padding: 3px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-inline:hover {
+    background-color: var(--teal-soft);
+  }
+
+  /* Readiness Bars */
+  .readiness-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .readiness-row {
+    background: #F9FBFC;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 6px 10px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    width: 100%;
+  }
+
+  .readiness-row:hover {
+    background-color: var(--teal-soft);
+    border-color: var(--teal);
+  }
+
+  .readiness-row.lowest {
+    border-left: 3px solid var(--red);
+    background-color: #FFFDFD;
+  }
+
+  .readiness-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+
+  .readiness-name {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* Tooltip */
+  .chart-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background-color: var(--navy);
+    color: #FFFFFF;
+    padding: 8px 11px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    z-index: 1000;
+    max-width: 295px;
+    display: none;
+    border: 1px solid #2A4A66;
+  }
+
+  .chart-tooltip strong {
+    color: #8CD3DE;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(17, 40, 59, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 900;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-dialog {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    border-top: 4px solid var(--navy);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 18px 22px;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .modal-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .modal-close {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: #F2F5F7;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+
+  .modal-close:hover {
+    background-color: #E4E9ED;
+    color: var(--navy);
+  }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .modal-stat {
+    background-color: #F7F9FA;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 10px;
+  }
+
+  .modal-stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .modal-stat-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-top: 2px;
+  }
+
+  .modal-section {
+    margin-bottom: 11px;
+  }
+
+  .modal-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .modal-text {
+    font-size: 12.5px;
+    color: var(--text-primary);
+    line-height: 1.45;
+  }
+
+  .modal-list {
+    padding-left: 16px;
+    font-size: 12.5px;
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+
+  .modal-list li {
+    margin-bottom: 4px;
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .mini-table th, .mini-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+  }
+
+  .mini-table th {
+    background-color: #F4F7F9;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* Footer */
+  .dashboard-footer {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 9px 24px 14px;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 1280px) {
+    .kpi-grid-6 { grid-template-columns: repeat(3, 1fr); }
+    .gate-timeline { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 1024px) {
+    .mid-grid-overview, .mid-grid-rid, .mid-grid-brb, .bottom-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .kpi-grid-6, .kpi-grid-4, .gate-timeline, .modal-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-left">
+    <div class="bank-name">Meridian Bank Egypt (MBE)</div>
+    <h1>Transformation Project Delivery Dashboard</h1>
+  </div>
+  <div class="period-badge">Reporting period: Month 12 — End of Q4</div>
+</header>
+
+<section class="filter-bar" aria-label="Dashboard Controls">
+  <div class="filter-group-row" id="dynamicFilters"></div>
+
+  <div class="filter-right-controls">
+    <div class="status-legend" aria-label="Delivery Status Legend">
+      <span class="legend-item"><span class="dot green"></span>Completed / On track</span>
+      <span class="legend-item"><span class="dot amber"></span>Watch / At risk</span>
+      <span class="legend-item"><span class="dot red"></span>Behind schedule / Blocked / Overdue</span>
+      <span class="legend-item"><span class="dot grey"></span>Not yet due</span>
+    </div>
+    <button type="button" class="btn-method" id="btnMethodology">Governance &amp; Provenance</button>
+  </div>
+</section>
+
+<main class="dashboard-container" id="dashboardRoot"></main>
+
+<footer class="dashboard-footer">
+  <span>Meridian Bank Egypt | Illustrative Month 12 PMO assessment &amp; sample data [A]</span>
+  <span>Authoritative baseline: MBE Digital Transformation RFP (Sections 4, 6, 9, 10 &amp; 12)</span>
+</footer>
+
+<div class="chart-tooltip" id="chartTooltip" role="tooltip"></div>
+
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div class="modal-kicker" id="modalKicker">Detail</div>
+        <h2 class="modal-title" id="modalTitle">Title</h2>
+      </div>
+      <button type="button" class="modal-close" id="modalCloseBtn">Close</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  // ==========================================
+  // CENTRALIZED AUTHORITATIVE & ILLUSTRATIVE DATASET
+  // ==========================================
+
+  // Five Governance Gates (Section 9.4, page 47)
+  const GATES = [
+    {
+      id: "G1",
+      quarter: "Q1",
+      timing: "End Q1 (Month 3)",
+      decision: "Programme mobilized",
+      shortStatus: "Elapsed — baseline validation overdue",
+      statusTone: "red",
+      reportRef: "Section 9.4 (p. 47) & Section 4.2",
+      passConditions: [
+        "Owners named",
+        "KPI baselines measured",
+        "Recovery targets established",
+        "Legal opinion requested",
+        "Dynamics 365 case review completed"
+      ],
+      currentStatus: "Mobilization activities completed; G1 baseline validation remains overdue under the illustrative Month 12 scenario. Initial KPI baselines relied on external estimates (Section 4.2b) and empirical baseline validation remains outstanding.",
+      dependencies: "Transformation Office mobilization, Legal opinion request, Finance & Data Governance baseline measurement.",
+      requiredAction: "Complete empirical KPI baseline validation against governed records and reconcile baseline variance."
+    },
+    {
+      id: "G2",
+      quarter: "Q2",
+      timing: "End Q2 (Month 6)",
+      decision: "Data and legal readiness",
+      shortStatus: "Elapsed — decision overdue",
+      statusTone: "red",
+      reportRef: "Section 9.1 (Technology Decision 2) & Section 9.4 (p. 47)",
+      passConditions: [
+        "Counsel answer on masked data and Law 151/2020 Article 3 reading (Pr1, Pr2)",
+        "Data lakehouse location option B or C chosen (Technology Decision 2)",
+        "First customer-record release working"
+      ],
+      currentStatus: "Elapsed (End Q2). First customer-record release progressed, but the Gate G2 data lakehouse location decision (Technology Decision 2) and legal counsel confirmation remain unresolved at Month 12 (illustrative overdue assumption).",
+      dependencies: "Legal counsel confirmation, Enterprise Architecture validation, Initiative 1 foundational release.",
+      requiredAction: "Obtain legal counsel assessment and approve G2 lakehouse location (AWS region with masked data only if counsel confirms acceptability; otherwise AWS Outposts in Egypt) before the deferred build after Year 2."
+    },
+    {
+      id: "G3",
+      quarter: "Q4",
+      timing: "End Q4 (Month 12)",
+      decision: "eKYC go/no-go",
+      shortStatus: "Current gate — approval pending",
+      statusTone: "amber",
+      reportRef: "Section 9.4 (p. 47) & Section 10.3",
+      passConditions: [
+        "Central Bank of Egypt (CBE) approval confirmed for remote eKYC",
+        "Digital Financial Identity (DFI) connection status confirmed"
+      ],
+      currentStatus: "Current decision gate at Month 12 (End Q4). CBE approval and DFI connection remain pending under the illustrative Month 12 scenario.",
+      dependencies: "Initiative 1 (One customer record), CBE regulatory approval, DFI platform connection.",
+      requiredAction: "Confirm CBE approval and DFI connection status; if approval remains pending, delay remote digital identity verification and proceed with save-and-resume and staff-assisted onboarding."
+    },
+    {
+      id: "G4",
+      quarter: "Q6",
+      timing: "End Q6 (Month 18)",
+      decision: "AI go/no-go",
+      shortStatus: "Upcoming (End Q6)",
+      statusTone: "grey",
+      reportRef: "Section 9.1 (Technology Decision 1), Section 9.2 & Section 9.4 (p. 47)",
+      passConditions: [
+        "Agreed Arabic-language accuracy threshold achieved",
+        "Red-team testing passed (Cy2)",
+        "Human oversight controls verified"
+      ],
+      currentStatus: "Upcoming decision gate at End Q6. Internal complaint triage prototype demonstrates human oversight controls; customer-facing assistant is not live.",
+      dependencies: "Initiatives 1 and 3, controlled AWS managed knowledge-base pilot, Arabic test set & red-team evaluation.",
+      requiredAction: "Establish Arabic accuracy threshold and execute red-team testing prior to End Q6; if acceptance criteria fail, evaluate specialist-platform fallback (Technology Decision 1, Option C)."
+    },
+    {
+      id: "G5",
+      quarter: "Q8",
+      timing: "End Q8 (Month 24)",
+      decision: "KPI and benefits review",
+      shortStatus: "Upcoming (End Q8)",
+      statusTone: "grey",
+      reportRef: "Section 9.4 (p. 47) & Section 6",
+      passConditions: [
+        "Compare the five strategic KPIs against Month 24 targets",
+        "Assess cumulative benefits against the 20-point cost limit",
+        "Decide scale-up of Horizon 3 growth options (Option A and Option B)"
+      ],
+      currentStatus: "Upcoming final programme review gate at End Q8 (Month 24).",
+      dependencies: "Completion of Horizon 1 and Horizon 2 initiatives and governed KPI measurement.",
+      requiredAction: "Monitor quarterly outcome trajectory and cost-to-serve recovery through Year 2."
+    }
+  ];
+
+  // Exact 11 Roadmap Activities from Section 9.4, page 47
+  // Month 12 = End of Q4.
+  // Schedule classification at Month 12 (7 due by Month 12; 4 not yet due):
+  // - Completed (2): Programme mobilization (Q1–Q1, 100%), Resilient website (Q1–Q3, 100%)
+  // - On track (1): Omnichannel service view (Q3–Q5 planned, 40% at End Q4 — illustrative non-linear PMO assessment)
+  // - At risk (1): Remote onboarding (eKYC) (Q4–Q7 planned, 15% — constrained by pending CBE approval at G3)
+  // - Behind schedule (3): One customer record (Q1–Q4 planned, 85%), Complaint deadline control (Q2–Q4 planned, 75%), Journey measurement (Q2–Q4 planned, 80%)
+  // - Not yet due (4): AI-supported service assistant (Q5–Q8, 0%), Data lakehouse (after Year 2, 0%), Embedded finance discovery (Q7–Q8, 0%), Youth proposition pilot (Q8–Q8, 0%)
+  const ROADMAP_ITEMS = [
+    {
+      id: "mob",
+      name: "Programme mobilization",
+      horizon: "Setup",
+      portfolioType: "Programme Setup",
+      startQ: 1,
+      endQ: 1,
+      revisedForecastEnd: "Completed Q1 (G1 baseline validation overdue)",
+      completion: 100,
+      scheduleStatus: "Completed",
+      budgetStatus: "Illustrative PMO: On plan",
+      scopeStatus: "Setup completed; G1 baseline open",
+      owner: "Transformation Office (Responsible) & Board / Executive sponsor (Accountable) [RACI]",
+      nextMilestone: "Mobilization completed; close overdue G1 empirical baseline validation",
+      criticalDependency: "Transformation Office charter & RACI setup (Mandatory)",
+      dependencyType: "Mandatory",
+      objective: "Mobilize programme governance, named owners, recovery targets and initial legal/Dynamics 365 reviews.",
+      relatedKPIs: "All programme outcomes",
+      concerns: "Mobilization activities completed; G1 baseline validation remains overdue under the illustrative Month 12 scenario.",
+      action: "Complete overdue empirical KPI baseline validation.",
+      priorityOverview: false
+    },
+    {
+      id: "init4",
+      name: "Resilient website",
+      horizon: "H1",
+      portfolioType: "Initiative 4 (Core)",
+      startQ: 1,
+      endQ: 3,
+      revisedForecastEnd: "Completed Q3 (on plan)",
+      completion: 100,
+      scheduleStatus: "Completed",
+      budgetStatus: "Illustrative PMO: On plan",
+      scopeStatus: "Requirements stable & delivered",
+      owner: "Business Owner (Accountable) · IT Delivery (Responsible) [Proposed]",
+      nextMilestone: "Completed (End Q3); ongoing campaign load monitoring",
+      criticalDependency: "Relevant AWS architecture decisions (Mandatory)",
+      dependencyType: "Mandatory",
+      objective: "Deliver resilient AWS-hosted public website front end to prevent campaign traffic failures.",
+      relatedKPIs: "Onboarding completion (66%)",
+      concerns: "Completed in Q3 as planned; handled 3 of 3 campaign peaks with 99.9% availability in the illustrative M12 snapshot (ongoing resilience risk Rs1 remains open for future campaigns).",
+      action: "Maintain campaign load testing and availability monitoring.",
+      priorityOverview: false
+    },
+    {
+      id: "init1",
+      name: "One customer record",
+      horizon: "H1",
+      portfolioType: "Initiative 1 (Core)",
+      startQ: 1,
+      endQ: 4,
+      revisedForecastEnd: "Q5 (illustrative PMO forecast)",
+      completion: 85,
+      scheduleStatus: "Behind schedule",
+      budgetStatus: "Illustrative PMO: Watch",
+      scopeStatus: "Core requirements defined; matching open",
+      owner: "Business Owner (Accountable) · IT Delivery & Data Gov. Lead (Responsible) [Proposed]",
+      nextMilestone: "Complete remaining 15% customer-record matching (illustrative Q5 forecast)",
+      criticalDependency: "Foundational initiative; start first (Mandatory for Init 3, 5, 6, 7 & Option B)",
+      dependencyType: "Mandatory",
+      objective: "Establish one governed customer identifier across FLEXCUBE, Dynamics 365 and Avaya.",
+      relatedKPIs: "Onboarding completion, Median time to active account, FCR, Cost-to-serve index",
+      concerns: "Behind schedule: planned for Q1–Q4 completion, but stands at 85% at End Q4. Delays downstream completion in Omnichannel service view, Journey measurement and Remote onboarding.",
+      action: "Prioritize final identity matching and stewardship resolution to close the remaining 15% in Q5.",
+      priorityOverview: true
+    },
+    {
+      id: "init2",
+      name: "Complaint deadline control",
+      horizon: "H1",
+      portfolioType: "Initiative 2 (Core)",
+      startQ: 2,
+      endQ: 4,
+      revisedForecastEnd: "Q5 (illustrative PMO forecast)",
+      completion: 75,
+      scheduleStatus: "Behind schedule",
+      budgetStatus: "Illustrative PMO: On plan",
+      scopeStatus: "Dynamics 365 capability validation required",
+      owner: "Business Owner / Complaints Lead (Accountable) · IT Delivery (Responsible) [Proposed]",
+      nextMilestone: "Validate Dynamics 365 capability & complete remaining 25% (illustrative Q5 forecast)",
+      criticalDependency: "Dynamics 365 case-review capability (Mandatory); benefits from Initiative 1 (Supporting)",
+      dependencyType: "Mandatory + Supporting",
+      objective: "Track and enforce CBE complaint deadlines (2-working-day reference, 15-working-day initial & second answer) with preventive 80% internal alerts (NFR8).",
+      relatedKPIs: "Complaint reference compliance (98%), Complaint answer compliance (96%)",
+      concerns: "Behind schedule: planned for Q2–Q4 completion, currently 75% complete. Dynamics 365 complaint-case configuration capability requires validation, and 14 illustrative open cases are approaching deadlines.",
+      action: "Execute immediate operational intervention on the 14 cases approaching deadlines while completing Dynamics 365 validation and remaining workstream tasks.",
+      priorityOverview: true
+    },
+    {
+      id: "init5",
+      name: "Journey measurement",
+      horizon: "H1",
+      portfolioType: "Initiative 5 (Core)",
+      startQ: 2,
+      endQ: 4,
+      revisedForecastEnd: "Q5 (illustrative PMO forecast)",
+      completion: 80,
+      scheduleStatus: "Behind schedule",
+      budgetStatus: "Illustrative PMO: On plan",
+      scopeStatus: "KPI definitions fixed; instrumentation open",
+      owner: "Business Owner (Accountable) · Data Governance & BI Delivery (Responsible) [Proposed]",
+      nextMilestone: "Complete funnel instrumentation & G1 baseline validation (illustrative Q5 forecast)",
+      criticalDependency: "Initiative 1 — One customer record (Mandatory)",
+      dependencyType: "Mandatory",
+      objective: "Capture journey events and report end-to-end strategic KPIs from the governed Gold layer.",
+      relatedKPIs: "All 5 strategic KPIs and Cost-to-serve index (92)",
+      concerns: "Behind schedule: planned for Q2–Q4 completion, currently 80% complete due to remaining Initiative 1 linkage and overdue G1 empirical baseline validation.",
+      action: "Close remaining journey event instrumentation and complete overdue G1 empirical baseline validation.",
+      priorityOverview: true
+    },
+    {
+      id: "init3",
+      name: "Omnichannel service view",
+      horizon: "H1",
+      portfolioType: "Initiative 3 (Core)",
+      startQ: 3,
+      endQ: 5,
+      revisedForecastEnd: "Q5 (on plan — illustrative PMO assessment)",
+      completion: 40,
+      scheduleStatus: "On track",
+      budgetStatus: "Illustrative PMO: On plan",
+      scopeStatus: "Requirements stable; phased rollout",
+      owner: "Business Owner (Accountable) · IT Delivery (Responsible) [Proposed]",
+      nextMilestone: "Full cross-channel agent view completion (End Q5)",
+      criticalDependency: "Initiative 1 — One customer record (Mandatory)",
+      dependencyType: "Mandatory",
+      objective: "Provide agents a shared view of customer history and open cases across app, IVR and branch.",
+      relatedKPIs: "First-contact resolution (67% — On track)",
+      concerns: "Classified as On track (40% at End Q4 within Q3–Q5 window) as an illustrative PMO assessment based on milestone-based phasing (35% agent adoption achieved to date). Full cross-channel completion remains dependent on Initiative 1 closing its Q5 recovery.",
+      action: "Maintain phased queue rollout and synchronize final customer-record integration with Initiative 1 in Q5.",
+      priorityOverview: false
+    },
+    {
+      id: "init6",
+      name: "Remote onboarding (eKYC)",
+      horizon: "H2",
+      portfolioType: "Initiative 6 (Next-Gen)",
+      startQ: 4,
+      endQ: 7,
+      revisedForecastEnd: "Q7 (contingent on G3 CBE approval)",
+      completion: 15,
+      scheduleStatus: "At risk",
+      budgetStatus: "Illustrative PMO: On plan",
+      scopeStatus: "Contingency path defined",
+      owner: "Business Owner (Accountable) · Risk & Compliance (CBE engagement) [Proposed]",
+      nextMilestone: "Gate G3 eKYC go/no-go decision (End Q4)",
+      criticalDependency: "Initiative 1 and CBE approval / DFI connection (Mandatory)",
+      dependencyType: "Mandatory",
+      objective: "Enable remote digital identity verification via Egypt's Digital Financial Identity (DFI) with save-and-resume and staff-assisted fallback.",
+      relatedKPIs: "Onboarding completion (66%), Median time to active account (7 days)",
+      concerns: "At risk: started in Q4 as planned (15% complete), but live digital identity verification is constrained by pending CBE approval and DFI connection at Gate G3.",
+      action: "If CBE approval remains pending at G3, delay remote identity verification and proceed with save-and-resume and staff-assisted onboarding.",
+      priorityOverview: true
+    },
+    {
+      id: "init7",
+      name: "AI-supported service assistant",
+      horizon: "H2",
+      portfolioType: "Initiative 7 (Next-Gen)",
+      startQ: 5,
+      endQ: 8,
+      revisedForecastEnd: "Q8 (not yet due)",
+      completion: 0,
+      scheduleStatus: "Not yet due",
+      budgetStatus: "Not assessed",
+      scopeStatus: "Prototype demonstrated; G4 criteria pending",
+      owner: "Business Owner (Accountable) · Risk, Compliance & DPO (AI approval) [Proposed]",
+      nextMilestone: "Delivery start (Q5) & Gate G4 AI go/no-go (End Q6)",
+      criticalDependency: "Initiatives 1 and 3 (Mandatory); Gate G4 Arabic accuracy & red-team pass",
+      dependencyType: "Mandatory",
+      objective: "Deploy an AWS-hosted Arabic service assistant grounded in an approved knowledge base with mandatory human oversight.",
+      relatedKPIs: "First-contact resolution (67%), Cost-to-serve index (92)",
+      concerns: "Not yet due (planned Q5–Q8). Human oversight controls are demonstrated in the internal prototype; customer-facing AI assistant is not live.",
+      action: "Initiate Q5 build upon H1 stabilization and establish Arabic accuracy threshold ahead of Gate G4.",
+      priorityOverview: false
+    },
+    {
+      id: "lakehouse",
+      name: "Data lakehouse",
+      horizon: "H2",
+      portfolioType: "H2 Supporting Capability",
+      startQ: 9,
+      endQ: 9,
+      revisedForecastEnd: "After Year 2 (subject to overdue G2 decision)",
+      completion: 0,
+      scheduleStatus: "Not yet due",
+      budgetStatus: "Not assessed",
+      scopeStatus: "Architecture option pending G2 decision",
+      owner: "IT Delivery & Data Governance Lead (Responsible) · Transformation Office (G2) [Proposed]",
+      nextMilestone: "Resolve overdue Gate G2 location decision (build comes after Year 2)",
+      criticalDependency: "Gate G2 legal and technology decision (Mandatory)",
+      dependencyType: "Mandatory",
+      objective: "Supporting Horizon 2 analytical capability (distinct from the seven core portfolio initiatives; build deferred until after Year 2; excluded from two-year TCO).",
+      relatedKPIs: "Cost-to-serve index & governed analytics",
+      concerns: "Build execution is not yet due (after Year 2), but its prerequisite Gate G2 location and legal decision from End Q2 remains overdue under the illustrative Month 12 scenario.",
+      action: "Resolve Gate G2 location decision (AWS region with masked data only if counsel confirms acceptability; otherwise AWS Outposts in Egypt).",
+      priorityOverview: true
+    },
+    {
+      id: "opt_b",
+      name: "Embedded finance discovery",
+      horizon: "H3",
+      portfolioType: "H3 Exploratory Option B",
+      startQ: 7,
+      endQ: 8,
+      revisedForecastEnd: "Q8 (not yet due)",
+      completion: 0,
+      scheduleStatus: "Not yet due",
+      budgetStatus: "Not assessed",
+      scopeStatus: "Exploratory hypothesis (not committed)",
+      owner: "Business Owner (Accountable) · IT Delivery (Responsible) [Proposed]",
+      nextMilestone: "Discovery kickoff (Q7) & Gate G5 scaling review (End Q8)",
+      criticalDependency: "Initiative 1 and API layer (Mandatory)",
+      dependencyType: "Mandatory",
+      objective: "Exploratory Horizon 3 growth option testing banking services inside partners' apps (not a committed commercial launch).",
+      relatedKPIs: "Future growth options reviewed at G5",
+      concerns: "Not yet due (planned Q7–Q8).",
+      action: "Ensure MuleSoft API standards from Horizon 1/2 support Q7 discovery.",
+      priorityOverview: false
+    },
+    {
+      id: "opt_a",
+      name: "Youth proposition pilot",
+      horizon: "H3",
+      portfolioType: "H3 Exploratory Option A",
+      startQ: 8,
+      endQ: 8,
+      revisedForecastEnd: "Q8 (not yet due)",
+      completion: 0,
+      scheduleStatus: "Not yet due",
+      budgetStatus: "Not assessed",
+      scopeStatus: "Exploratory hypothesis (not committed)",
+      owner: "Business Owner (Accountable) · IT Delivery (Responsible) [Proposed]",
+      nextMilestone: "Small pilot execution (Q8) & Gate G5 scaling review (End Q8)",
+      criticalDependency: "Initiative 6 — Remote onboarding via CBE digital identity (Mandatory)",
+      dependencyType: "Mandatory",
+      objective: "Exploratory Horizon 3 digital-first proposition pilot for ages 15–21 contingent on remote eKYC (not a committed commercial launch).",
+      relatedKPIs: "Future growth options reviewed at G5",
+      concerns: "Not yet due (planned Q8); contingent on prior delivery of Initiative 6 remote onboarding.",
+      action: "Scope small pilot parameters once Gate G3 eKYC path is confirmed.",
+      priorityOverview: false
+    }
+  ];
+
+  // 15 Material Risks from Section 9.2 (pages 45–46)
+  // Substantive controls verified against Section 9.2 and Section 12.3
+  const RISKS = [
+    {
+      id: "Cy1",
+      category: "Cybersecurity",
+      title: "Customer data exposure through AWS or private connectivity",
+      severity: "High",
+      reportStatus: "Controls designed; mapping to CBE framework required",
+      m12Status: "Design complete; CBE framework mapping open",
+      isClosed: false,
+      workstream: "Resilient website",
+      gate: "G2 / Ongoing",
+      reportRef: "Section 9.2 (pp. 45–46) & Section 12.3.2",
+      owner: "CISO (Accountable) · IT Delivery (Responsible) [RACI]",
+      impact: "Potential exposure of regulated customer records across cloud connectivity or storage boundaries.",
+      controlsList: [
+        "Private connectivity between local data center and AWS",
+        "Encryption in transit and at rest",
+        "Least-privilege access controls",
+        "Approved data-flow boundaries keeping customer records local by default",
+        "Security testing before releases",
+        "Mapping controls to the five functions of the CBE Financial Cybersecurity Framework"
+      ]
+    },
+    {
+      id: "Cy2",
+      category: "Cybersecurity",
+      title: "AI attacks, prompt injection and sensitive information disclosure",
+      severity: "High",
+      reportStatus: "Red-team testing required before G4",
+      m12Status: "Pre-G4 red-team testing pending",
+      isClosed: false,
+      workstream: "AI-supported service assistant",
+      gate: "G4 (End Q6)",
+      reportRef: "Section 9.2 (pp. 45–46) & Section 7.2",
+      owner: "CISO (Accountable) · Risk, Compliance & DPO (AI approval) [RACI]",
+      impact: "Adversarial prompt manipulation, unauthorized actions or disclosure of sensitive customer information.",
+      controlsList: [
+        "Assistant restricted to permitted read-and-log actions only",
+        "No unauthorized changes to customer accounts",
+        "Customer context passed per call via API without unnecessary retention",
+        "Output checks and approved knowledge-base grounding",
+        "Mandatory red-team testing before Gate G4"
+      ]
+    },
+    {
+      id: "Cy3",
+      category: "Cybersecurity",
+      title: "Third-party and outsourcing provider risks",
+      severity: "Medium",
+      reportStatus: "Provider registration to be confirmed",
+      m12Status: "CBE outsourcing registration confirmation open",
+      isClosed: false,
+      workstream: "Programme mobilization",
+      gate: "G2 / Ongoing",
+      reportRef: "Section 9.2 (pp. 45–46) & Section 2",
+      owner: "Risk, Compliance & DPO (Accountable) · CISO (Consulted) [RACI]",
+      impact: "Regulatory non-compliance if cloud or AI outsourcing providers lack required CBE registration.",
+      controlsList: [
+        "Confirmation of required CBE outsourcing-provider registration",
+        "Vendor due diligence prior to onboarding",
+        "Exit planning to avoid lock-in",
+        "Ongoing vendor governance aligned with CBE framework"
+      ]
+    },
+    {
+      id: "Pr1",
+      category: "Privacy",
+      title: "Confidentiality breach through cloud or cross-border data flows",
+      severity: "High",
+      reportStatus: "Legal opinion outstanding in project design",
+      m12Status: "Legal opinion overdue at M12",
+      isClosed: false,
+      workstream: "Data lakehouse — decision by M1; build after Year 2",
+      gate: "G2 (Overdue)",
+      reportRef: "Section 9.1 (Technology Decision 2) & Section 9.2 (pp. 45–46)",
+      owner: "Risk, Compliance & DPO (Accountable) · Transformation Office (G2) [RACI]",
+      impact: "Potential breach of Banking Law 194/2020 confidentiality and local-control rules if customer data leaves Egypt without counsel confirmation.",
+      controlsList: [
+        "Default local storage of customer records in Egypt",
+        "Controlled movement of tokens and permitted match results only",
+        "Formal counsel assessment of cross-border and masked-data rules",
+        "Data lakehouse location decision at G2 based on legal outcome (AWS region with masked data only if counsel confirms acceptability; otherwise AWS Outposts in Egypt)"
+      ]
+    },
+    {
+      id: "Pr2",
+      category: "Privacy",
+      title: "Uncertainty over applicable data-protection requirements",
+      severity: "High",
+      reportStatus: "Counsel confirmation required",
+      m12Status: "Counsel confirmation overdue at M12",
+      isClosed: false,
+      workstream: "Data lakehouse — decision by M1; build after Year 2",
+      gate: "G2 (Overdue)",
+      reportRef: "Section 9.2 (pp. 45–46)",
+      owner: "Risk, Compliance & DPO (Accountable) [RACI]",
+      impact: "Unresolved legal interpretation regarding Law 151/2020 Article 3 exemption vs. CBE banking confidentiality rules.",
+      controlsList: [
+        "Counsel confirmation of the applicable legal interpretation (Article 3 reading)",
+        "Adherence to proposed CBE-aligned controls and relevant good practices (e.g., 72-hour breach notice policy) until counsel confirms"
+      ]
+    },
+    {
+      id: "Pr3",
+      category: "Privacy",
+      title: "Excessive retention of ID images and call recordings",
+      severity: "Medium",
+      reportStatus: "Retention schedule to be established",
+      m12Status: "Retention schedule definition in progress",
+      isClosed: false,
+      workstream: "Remote onboarding (eKYC)",
+      gate: "G3 (End Q4)",
+      reportRef: "Section 9.2 (pp. 45–46) & Section 7.2",
+      owner: "Risk, Compliance & DPO (Accountable) [RACI]",
+      impact: "Privacy exposure from retaining onboarding identity photos and call recordings longer than necessary.",
+      controlsList: [
+        "Transient processing of identity images in the cloud layer",
+        "Defined retention schedules by data type",
+        "Controlled access to identity documents and call recordings"
+      ]
+    },
+    {
+      id: "Dg1",
+      category: "Data Governance",
+      title: "Duplicate or incorrect customer records",
+      severity: "High",
+      reportStatus: "Customer identity controls designed",
+      m12Status: "Implementation 85% complete — Watch",
+      isClosed: false,
+      workstream: "One customer record",
+      gate: "G2 / Q5",
+      reportRef: "Section 9.2 (pp. 45–46), NFR5 & Section 7.2",
+      owner: "Data Governance Lead (Accountable) · IT Delivery (Responsible) [RACI]",
+      impact: "Fragmented customer profiles across FLEXCUBE, Dynamics 365 and Avaya affecting onboarding and service continuity.",
+      controlsList: [
+        "One governed customer identifier across systems",
+        "Named data ownership per data area",
+        "Data quality rules and daily reconciliation",
+        "Stewardship review of uncertain identity matches",
+        "Proposed duplicate-record target below 1% (NFR5 — target to be verified upon completion)"
+      ]
+    },
+    {
+      id: "Dg2",
+      category: "Data Governance",
+      title: "Inadequate data lineage and access controls",
+      severity: "Medium",
+      reportStatus: "Platform selection criteria established",
+      m12Status: "Awaiting G2 location decision",
+      isClosed: false,
+      workstream: "Data lakehouse — decision by M1; build after Year 2",
+      gate: "G2 / G4",
+      reportRef: "Section 9.1 (Decision 2), Section 9.2 & Section 12.6",
+      owner: "Data Governance Lead (Accountable) [RACI]",
+      impact: "Untraced analytical or AI grounding datasets and unauthorized access to sensitive records.",
+      controlsList: [
+        "Fine-grained access control",
+        "End-to-end data lineage",
+        "Data quality monitoring across Bronze, Silver and Gold layers",
+        "Policy enforcement and open table formats",
+        "AI components restricted to reading from the governed Gold layer only"
+      ]
+    },
+    {
+      id: "Dg3",
+      category: "Data Governance",
+      title: "AGBG data sharing exceeding intended boundaries",
+      severity: "Medium",
+      reportStatus: "Boundary proposal requires approval",
+      m12Status: "Executive sponsor approval pending",
+      isClosed: false,
+      workstream: "One customer record",
+      gate: "Executive sponsor",
+      reportRef: "Part 12.5, Section 9.2 (Dg3) & Section 9.4 RACI",
+      owner: "Executive sponsor (acting for the Board) · AGBG Liaison (Responsible) [RACI]",
+      impact: "Unintended exposure of regulated Egyptian customer records into parent group shared environments.",
+      controlsList: [
+        "Executive sponsor approval of the proposed sharing boundary",
+        "Default local control in Egypt for customer records, eKYC data and raw transactions",
+        "Explicit capability allocation across Group Shared, Hybrid/Federated and Local Egypt"
+      ]
+    },
+    {
+      id: "Rs1",
+      category: "Resilience",
+      title: "Website failure during marketing campaigns",
+      severity: "Medium",
+      reportStatus: "Resilience solution designed; testing required",
+      m12Status: "Solution live (3/3 peaks survived); ongoing risk remains open",
+      isClosed: false,
+      workstream: "Resilient website",
+      gate: "Ongoing",
+      reportRef: "Section 9.2 (pp. 45–46), NFR3 & NFR4",
+      owner: "CISO & IT Delivery (Responsible) · Business Owner (Accountable) [RACI]",
+      impact: "Customer abandonment if promotional campaign spikes overwhelm public web channels.",
+      controlsList: [
+        "Elastic AWS front end (leveraging Cairo edge location for cached content)",
+        "Load testing before each marketing campaign",
+        "Continuous monitoring of campaign performance and availability (3/3 campaign peaks survived in M12 snapshot; ongoing risk remains active)"
+      ]
+    },
+    {
+      id: "Rs2",
+      category: "Resilience",
+      title: "Cloud or private-link failure",
+      severity: "Medium",
+      reportStatus: "Redundant network design planned",
+      m12Status: "Controls designed; ongoing validation",
+      isClosed: false,
+      workstream: "Resilient website",
+      gate: "Ongoing",
+      reportRef: "Section 9.2 (pp. 45–46) & Section 12.3.2",
+      owner: "IT Delivery (Responsible) · CISO (Accountable) [RACI]",
+      impact: "Service interruption between AWS front-end layers and local core systems.",
+      controlsList: [
+        "Local branch and contact-center continuity on local systems",
+        "Redundant connectivity through a second network path",
+        "Kafka event retention so channels catch up without losing updates",
+        "Graceful service degradation to assisted branch onboarding if external platforms are unavailable"
+      ]
+    },
+    {
+      id: "Rs3",
+      category: "Resilience",
+      title: "Undefined recovery targets",
+      severity: "Medium",
+      reportStatus: "Recovery targets to be established at G1",
+      m12Status: "Revised to Medium — Tiered BIA & G1 targets require verification",
+      isClosed: false,
+      workstream: "Programme mobilization",
+      gate: "G1 (Elapsed)",
+      reportRef: "Section 9.2 (pp. 45–46) & Section 12.3.2",
+      owner: "IT Delivery & Business Owners (Responsible) · CISO (Consulted) [RACI]",
+      impact: "Undefined recovery objectives across Tier 1 (case system, complaint clocks, core), Tier 2 (onboarding) and Tier 3 (reporting) affect operational resilience for critical banking services.",
+      controlsList: [
+        "Business impact analysis (BIA)",
+        "Recovery prioritization by service tier (Tiers 1, 2 and 3)",
+        "Recovery targets and testing schedule established through Gate G1 (no specific RTO/RPO numbers invented)"
+      ]
+    },
+    {
+      id: "AI1",
+      category: "Responsible AI",
+      title: "Incorrect AI-generated answers or deadline violations",
+      severity: "High",
+      reportStatus: "Human oversight designed and demonstrated in prototype",
+      m12Status: "Prototype controls demonstrated; customer AI offline until G4",
+      isClosed: false,
+      workstream: "AI-supported service assistant",
+      gate: "G4 (End Q6)",
+      reportRef: "Section 9.2 (pp. 45–46) & Section 7.4",
+      owner: "Risk, Compliance & DPO (Accountable) · Business Owner (Responsible) [RACI]",
+      impact: "Inaccurate responses issued to customers or missed CBE complaint deadlines.",
+      controlsList: [
+        "Approved knowledge-base grounding with supporting sources cited",
+        "Mandatory staff approval before sending any AI-generated complaint reply",
+        "Human escalation for low-confidence responses"
+      ]
+    },
+    {
+      id: "AI2",
+      category: "Responsible AI",
+      title: "Insufficient Arabic accuracy or unfair performance",
+      severity: "High",
+      reportStatus: "Accuracy threshold to be established",
+      m12Status: "Threshold definition & pilot evaluation pending G4",
+      isClosed: false,
+      workstream: "AI-supported service assistant",
+      gate: "G4 (End Q6)",
+      reportRef: "Section 9.1 (Decision 1) & Section 9.2 (pp. 45–46)",
+      owner: "Risk, Compliance & DPO (Accountable) · Business Owner (Responsible) [RACI]",
+      impact: "Degraded accuracy on Egyptian Arabic dialects or inequitable outcomes for older/low-digital customers.",
+      controlsList: [
+        "Arabic-language test set",
+        "Agreed accuracy threshold established before Gate G4 (no arbitrary percentage invented)",
+        "Staff-assisted alternatives always available",
+        "Evaluation before scaling (NIST Measure function)"
+      ]
+    },
+    {
+      id: "AI3",
+      category: "Responsible AI",
+      title: "Unclear AI accountability",
+      severity: "Medium",
+      reportStatus: "Accountable roles proposed",
+      m12Status: "Governance roles proposed in RACI for G4 sign-off",
+      isClosed: false,
+      workstream: "AI-supported service assistant",
+      gate: "G4 (End Q6)",
+      reportRef: "Section 9.2 (pp. 45–46) & Section 9.4 RACI",
+      owner: "Risk, Compliance & DPO (Accountable) [RACI]",
+      impact: "Ambiguous ownership for AI response quality, escalation or model governance.",
+      controlsList: [
+        "Formal AI register",
+        "Named proposed owners per AI application",
+        "Risk and Compliance approval prior to production",
+        "Defined governance and monitoring responsibilities aligned with NIST AI RMF"
+      ]
+    }
+  ];
+
+  // Five Illustrative Delivery Issues
+  const ISSUES = [
+    {
+      id: "ISS-01",
+      title: "Pending eKYC approval at Gate G3",
+      basis: "Sections 9.4 and 10.3 (Illustrative Month 12 PMO scenario)",
+      priority: "High",
+      workstream: "Remote onboarding (eKYC)",
+      owner: "Risk, Compliance & DPO (CBE engagement) & Business Owner [Proposed]",
+      status: "Open — Pending G3 decision",
+      reportRef: "Section 9.4 (p. 47) & Section 10.3",
+      impact: "Prevents live launch of remote digital identity verification (Initiative 6, Q4–Q7) and leaves median time to active account at 7 days vs. the 6-day Month 12 plan.",
+      action: "Confirm CBE approval and DFI connection status at Gate G3 (End Q4); if approval remains pending, delay remote digital identity verification and proceed with save-and-resume and staff-assisted onboarding."
+    },
+    {
+      id: "ISS-02",
+      title: "Complaint-case capability validation and deadline recovery",
+      basis: "Sections 9.4 and 10.1 (Illustrative Month 12 PMO scenario)",
+      priority: "High",
+      workstream: "Complaint deadline control",
+      owner: "Head of Customer Complaints (proposed, reporting to Compliance)",
+      status: "Open — Behind schedule",
+      reportRef: "Section 9.4 (p. 47), Section 10.1 & NFR8",
+      impact: "Initiative 2 stands at 75% (planned Q2–Q4). Complaint reference compliance is 98% (2-working-day regulatory clock) and complaint answer compliance is 96% (15-working-day initial and second-answer clocks), with 14 illustrative open cases reaching the internal 80% preventive alert threshold (NFR8).",
+      action: "1) Immediate operational intervention: review, assign ownership and escalate the 14 cases approaching applicable deadlines immediately. 2) Workstream completion: complete Dynamics 365 complaint-case configuration capability validation and remaining workstream deliverables per the revised Q5 forecast."
+    },
+    {
+      id: "ISS-03",
+      title: "Outstanding legal and data architecture decisions",
+      basis: "Sections 9.1 and 9.2 (Illustrative Month 12 PMO scenario)",
+      priority: "High",
+      workstream: "Data lakehouse — decision by M1; build after Year 2",
+      owner: "Risk, Compliance & DPO / Transformation Office [Proposed]",
+      status: "Overdue (G2 Lakehouse) / Pending (AGBG)",
+      reportRef: "Section 9.1 (Technology Decision 2), Part 12.5 & Section 9.2",
+      impact: "Gate G2 data lakehouse location decision (scheduled End Q2) is overdue at Month 12 with build deferred until after Year 2; separately, the AGBG data-sharing boundary proposal awaits Executive sponsor approval (no G2 deadline assigned in the report).",
+      action: "Obtain counsel confirmation on masked data vs. AWS Outposts in Egypt to close the overdue G2 lakehouse decision, and submit the AGBG capability allocation boundary for Executive sponsor approval."
+    },
+    {
+      id: "ISS-04",
+      title: "Outstanding empirical KPI baseline validation",
+      basis: "Sections 4.2 and 9.4 (Illustrative Month 12 PMO scenario)",
+      priority: "Medium",
+      workstream: "Journey measurement",
+      owner: "Data Governance Lead & Business Owners [Proposed]",
+      status: "Overdue (from Gate G1)",
+      reportRef: "Section 4.2 & Section 9.4 (p. 47)",
+      impact: "Empirical baseline measurement is a Gate G1 pass condition (End Q1); unresolved validation at Month 12 is an illustrative overdue issue affecting Initiative 5 (80% complete vs. Q4 plan).",
+      action: "Complete empirical KPI baseline validation using governed journey records and reconcile against initial external estimates."
+    },
+    {
+      id: "ISS-05",
+      title: "Benefits realization below plan (8 of 10 index points — 80%)",
+      basis: "Sections 9.3 and 10.3 (Illustrative Month 12 PMO scenario)",
+      priority: "Medium",
+      workstream: "Programme-wide (Financial & Benefits)",
+      owner: "Business Owners (Accountable) & Transformation Office (Responsible) [RACI]",
+      status: "Open — Watch",
+      reportRef: "Section 9.3 & Section 10.3",
+      impact: "Programme-wide realized benefits stand at 8 index points against 10 planned points (80% realization; 2-index-point shortfall), while forecast total cost (19.5 index points) leaves 0.5 index points before the 20.0-point cost limit.",
+      action: "Review delivery priorities, expenditure discipline and cost-to-serve improvement opportunities across Year 2 to recover the 2-index-point shortfall."
+    }
+  ];
+
+  // Nine Dependencies from Part 11 and Section 9.4
+  const DEPENDENCIES = [
+    {
+      id: "DEP-01",
+      dependent: "Complaint deadline control (Init 2: Q2–Q4)",
+      condition: "Dynamics 365 case-review capability (Mandatory); benefits from Initiative 1 (Supporting)",
+      depType: "Mandatory + Supporting",
+      status: "Validation open / Upstream behind",
+      tone: "amber",
+      reportRef: "Part 11 & Section 9.4 (p. 47)",
+      note: "Dynamics 365 complaint-case configuration capability requires validation, and supporting Initiative 1 is at 85% (behind Q4 plan)."
+    },
+    {
+      id: "DEP-02",
+      dependent: "Omnichannel service view (Init 3: Q3–Q5)",
+      condition: "Initiative 1 — One customer record (Q1–Q4 planned)",
+      depType: "Mandatory",
+      status: "At risk — Upstream behind schedule",
+      tone: "amber",
+      reportRef: "Part 11 & Section 9.4 (p. 47)",
+      note: "Initiative 3 is 40% complete (assessed On track for Q5), but full cross-channel completion depends on Initiative 1 closing its remaining 15%."
+    },
+    {
+      id: "DEP-03",
+      dependent: "Journey measurement (Init 5: Q2–Q4)",
+      condition: "Initiative 1 — One customer record (Q1–Q4 planned)",
+      depType: "Mandatory",
+      status: "At risk — Upstream behind schedule",
+      tone: "amber",
+      reportRef: "Part 11 & Section 9.4 (p. 47)",
+      note: "Initiative 5 stands at 80% against its Q2–Q4 plan pending complete customer-record linkage from Initiative 1."
+    },
+    {
+      id: "DEP-04",
+      dependent: "Resilient website (Init 4: Q1–Q3)",
+      condition: "Relevant AWS architecture decisions",
+      depType: "Mandatory",
+      status: "Satisfied (Illustrative M12 assumption)",
+      tone: "green",
+      reportRef: "Part 11 & Section 9.4 (p. 47)",
+      note: "AWS front-end architecture decisions were completed and Initiative 4 finished on schedule in Q3 (100%)."
+    },
+    {
+      id: "DEP-05",
+      dependent: "Remote onboarding (eKYC) (Init 6: Q4–Q7)",
+      condition: "Initiative 1 and CBE approval / DFI connection",
+      depType: "Mandatory",
+      status: "Blocked on external CBE approval",
+      tone: "red",
+      reportRef: "Part 11 & Section 9.4 (p. 47)",
+      note: "Live digital identity verification is blocked by pending CBE approval at Gate G3; save-and-resume and assisted onboarding provide the contingency path."
+    },
+    {
+      id: "DEP-06",
+      dependent: "AI-supported service assistant (Init 7: Q5–Q8)",
+      condition: "Initiatives 1 and 3",
+      depType: "Mandatory",
+      status: "At risk — Pending upstream H1 delivery",
+      tone: "amber",
+      reportRef: "Part 11 & Section 9.4 (p. 47)",
+      note: "Planned start is Q5 (not yet due), but delivery remains exposed to Initiative 1 recovery and Initiative 3 Q5 completion."
+    },
+    {
+      id: "DEP-07",
+      dependent: "Data lakehouse (decision at M1; build after Year 2)",
+      condition: "G2 legal and technology decision (Scheduled End Q2)",
+      depType: "Mandatory",
+      status: "Overdue prerequisite decision",
+      tone: "red",
+      reportRef: "Part 11, Section 9.1 (Decision 2) & Section 9.4 (p. 47)",
+      note: "Build is deferred until after Year 2 (not yet due), but its prerequisite Gate G2 location and legal decision is overdue at Month 12."
+    },
+    {
+      id: "DEP-08",
+      dependent: "Embedded finance discovery (Option B: Q7–Q8)",
+      condition: "Initiative 1 and API layer",
+      depType: "Mandatory",
+      status: "Not yet due — Pending H1/API maturity",
+      tone: "grey",
+      reportRef: "Part 11 & Section 9.4 (p. 47)",
+      note: "Exploratory Horizon 3 option scheduled for Q7–Q8 once canonical customer records and MuleSoft API capabilities are established."
+    },
+    {
+      id: "DEP-09",
+      dependent: "Youth proposition pilot (Option A: Q8)",
+      condition: "Initiative 6 — Remote onboarding via CBE digital identity",
+      depType: "Mandatory",
+      status: "Not yet due — Contingent on Init 6",
+      tone: "grey",
+      reportRef: "Part 11 & Section 9.4 (p. 47)",
+      note: "Exploratory Horizon 3 pilot scheduled for Q8; contingent on prior delivery of Initiative 6 remote onboarding."
+    }
+  ];
+
+  // Four Tracked Governance Decisions
+  const DECISIONS = [
+    {
+      id: "DEC-G3",
+      title: "G3 — Remote eKYC go/no-go",
+      timing: "End of Q4 (Current Gate)",
+      status: "Pending decision",
+      tone: "amber",
+      reportRef: "Section 9.4 (p. 47) & RACI Matrix",
+      authority: "Transformation Office (Accountable), supported by Risk and Compliance for regulatory engagement",
+      required: "Confirm CBE approval and DFI connection status for remote digital identity verification.",
+      contingency: "If approval remains pending, delay remote digital identity verification and proceed with save-and-resume and staff-assisted onboarding."
+    },
+    {
+      id: "DEC-AGBG",
+      title: "AGBG data-sharing boundary",
+      timing: "Governance Approval (No fixed G2 deadline in report)",
+      status: "Executive sponsor Approval — Pending",
+      tone: "amber",
+      reportRef: "Part 12.5, Section 9.2 (Dg3) & Section 9.4 RACI",
+      authority: "Executive sponsor (acting for the Board), supported by AGBG liaison (Responsible) and Technical/Compliance teams",
+      required: "Approve proposed allocation across Group Shared, Hybrid/Federated and Local Egypt while keeping regulated Egyptian customer records local.",
+      contingency: "Maintain strict Local Egypt control for customer records, eKYC data and raw transactions until Executive sponsor approval is granted."
+    },
+    {
+      id: "DEC-G4",
+      title: "G4 — AI assistant progression",
+      timing: "End of Q6 (Upcoming Gate)",
+      status: "Upcoming (Pilot planned Q5–Q6)",
+      tone: "grey",
+      reportRef: "Section 9.1 (Technology Decision 1), Section 9.2 & Section 9.4",
+      authority: "Transformation Office (Accountable for gate), supported by Risk, Compliance & DPO (AI approval)",
+      required: "Build on AWS using a managed knowledge base and pilot first; progression at End Q6 depends on achieving the agreed Arabic accuracy threshold, passing red-team testing and verifying human oversight controls.",
+      contingency: "If acceptance criteria fail at Gate G4, evaluate the specialist-platform fallback identified in Technology Decision 1 (Option C)."
+    },
+    {
+      id: "DEC-G2",
+      title: "G2 — Data lakehouse location",
+      timing: "End of Q2 (Overdue at Month 12)",
+      status: "Overdue — Immediate action",
+      tone: "red",
+      reportRef: "Section 9.1 (Technology Decision 2) & Section 9.4 (p. 47)",
+      authority: "Transformation Office (Accountable for gate), supported by Legal Counsel & Enterprise Architecture",
+      required: "Use an AWS region with masked data only if counsel confirms acceptability; otherwise use AWS Outposts in Egypt, subject to technical and commercial validation. Build only after Year 2; excluded from the two-year TCO. (Explicitly classified as an illustrative overdue decision at Month 12.)",
+      contingency: "Hold the lakehouse build until after Year 2 and until counsel confirmation and Transformation Office sign-off are recorded."
+    }
+  ];
+
+  // Financial & Benefits Dataset (revised illustrative index-point assumptions)
+  const FINANCIALS = {
+    annualBaselineCost: 100,
+    plannedSpendM12: 8.0,
+    actualSpendM12: 8.5,
+    plannedTotalCostM24: 18.0,
+    forecastTotalCostM24: 19.5,
+    costLimitM24: 20.0,
+    plannedBenefitsM12: 10.0,
+    realizedBenefitsM12: 8.0,
+    plannedBenefitsY2: 10.0,
+    plannedBenefitsM24: 20.0
+  };
+
+  // Organizational Readiness Dimensions
+  const READINESS = [
+    {
+      id: "read_people",
+      dimension: "People",
+      score: 70,
+      owner: "Business Owners (Accountable) & Transformation Office (Responsible) [RACI]",
+      definition: "Illustrative PMO assessment of role-based training, cloud/integration/AI skills and operational adoption (distinct from the 35% agent shared-view adoption metric).",
+      activities: "Role-based training for contact-center agents, complaint officers and branch assisted-service staff; partner shadowing for IT/cloud teams; data steward appointment.",
+      improvement: "Expand staff training across remaining queues and prepare branch teams for assisted onboarding ahead of G3 contingency deployment."
+    },
+    {
+      id: "read_process",
+      dimension: "Process",
+      score: 75,
+      owner: "Business Owners & Head of Customer Complaints (proposed)",
+      definition: "Illustrative PMO assessment of complaint lifecycle procedures, save-and-resume workflows and cross-channel handoffs.",
+      activities: "Standardized three-clock complaint tracking (2-working-day reference, 15-working-day initial & second answer) and assisted branch onboarding procedures.",
+      improvement: "Complete Dynamics 365 complaint-case capability validation and execute immediate intervention on the 14 open cases approaching deadlines."
+    },
+    {
+      id: "read_tech",
+      dimension: "Technology",
+      score: 65,
+      owner: "IT Delivery & CISO (proposed)",
+      definition: "Illustrative PMO assessment of AWS front-end resilience, MuleSoft/Kafka integration and technical readiness.",
+      activities: "Elastic AWS website completed in Q3 (99.9% availability across 3 campaign peaks); customer identity matching integration at 85%.",
+      improvement: "Complete remaining 15% of One customer record integration and verify DFI technical connectivity."
+    },
+    {
+      id: "read_data",
+      dimension: "Data",
+      score: 80,
+      owner: "Data Governance Lead (Accountable) [RACI]",
+      definition: "Illustrative PMO assessment of customer identity governance, data quality rules and governed Gold layer design.",
+      activities: "Customer identity controls designed (85% implemented); governed Gold layer architecture established.",
+      improvement: "Complete overdue Gate G1 empirical KPI baseline validation and finalize lineage controls before the deferred lakehouse build after Year 2."
+    },
+    {
+      id: "read_legal",
+      dimension: "Legal and compliance",
+      score: 55,
+      lowest: true,
+      owner: "Risk, Compliance & DPO (Accountable) [RACI]",
+      definition: "Illustrative PMO assessment of CBE eKYC approval, outsourcing-provider registration, confidentiality and cross-border legal clearance.",
+      activities: "CBE complaint rules embedded; Local Egypt default enforced for customer records.",
+      improvement: "Lowest-scoring dimension (55%). Requires CBE eKYC approval resolution at G3, overdue G2 counsel confirmation for data lakehouse location, and Executive sponsor approval of the AGBG boundary."
+    }
+  ];
+
+  // Strategic Outcomes Table for View D (identical to Dashboard A Month 12)
+  const STRATEGIC_OUTCOMES_M12 = [
+    { name: "Onboarding completion", baseline: 60, plan: 67.5, actual: 66, target24: 75, unit: "%", higherIsBetter: true, type: "progress" },
+    { name: "Median time to active account", baseline: 10, plan: 6, actual: 7, target24: 2, unit: "days", higherIsBetter: false, type: "progress" },
+    { name: "First-contact resolution", baseline: 60, plan: 67.5, actual: 67, target24: 75, unit: "%", higherIsBetter: true, type: "progress" },
+    { name: "Complaint reference compliance", baseline: null, plan: 100, actual: 98, target24: 100, unit: "%", higherIsBetter: true, type: "compliance" },
+    { name: "Complaint answer compliance", baseline: null, plan: 100, actual: 96, target24: 100, unit: "%", higherIsBetter: true, type: "compliance" },
+    { name: "Cost-to-serve index", baseline: 100, plan: 90, actual: 92, target24: 80, unit: "index", higherIsBetter: false, type: "progress" }
+  ];
+
+  // Application State (view-scoped filters prevent cross-view leakage)
+  const state = {
+    view: "overview",
+    ridTab: "risks", // Secondary tab in View C: risks | issues | dependencies | decisions
+    // Roadmap-specific filters
+    rmHorizon: "All",
+    rmWorkstream: "All",
+    rmStatus: "All",
+    // Risk-specific filters
+    riskSeverity: "All",
+    riskCategory: "All",
+    riskWorkstream: "All",
+    sortField: "default",
+    sortDir: "asc"
+  };
+
+  let lastTriggerEl = null;
+
+  // DOM References
+  const filtersEl = document.getElementById("dynamicFilters");
+  const rootEl = document.getElementById("dashboardRoot");
+  const btnMethodologyEl = document.getElementById("btnMethodology");
+  const tooltipEl = document.getElementById("chartTooltip");
+  const modalEl = document.getElementById("detailModal");
+  const modalKickerEl = document.getElementById("modalKicker");
+  const modalTitleEl = document.getElementById("modalTitle");
+  const modalBodyEl = document.getElementById("modalBody");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+  // ==========================================
+  // STATUS & SCHEDULE CALCULATION LOGIC
+  // ==========================================
+
+  // Consistent delivery status legend mapping:
+  // Green — Completed / On track
+  // Amber — Watch / At risk
+  // Red — Behind schedule / Blocked / Overdue
+  // Grey — Not yet due
+  function statusBadgeClass(statusText) {
+    const s = statusText.toLowerCase();
+    if (s.includes("overdue") || s.includes("blocked") || s.includes("behind schedule") || s.includes("critical")) return "red";
+    if (s.includes("at risk") || s.includes("watch") || s.includes("pending") || s.includes("validation") || s.includes("in progress") || s.includes("open")) return "amber";
+    if (s.includes("completed") || s.includes("on track") || s.includes("satisfied") || s.includes("demonstrated")) return "green";
+    return "grey";
+  }
+
+  // Dynamic Schedule Performance Calculation from ROADMAP_ITEMS
+  function computeScheduleMetrics() {
+    const total = ROADMAP_ITEMS.length; // 11
+    const completed = ROADMAP_ITEMS.filter(i => i.scheduleStatus === "Completed").length; // 2
+    const onTrack = ROADMAP_ITEMS.filter(i => i.scheduleStatus === "On track").length; // 1
+    const atRisk = ROADMAP_ITEMS.filter(i => i.scheduleStatus === "At risk").length; // 1
+    const behind = ROADMAP_ITEMS.filter(i => i.scheduleStatus === "Behind schedule").length; // 3
+    const notYetDue = ROADMAP_ITEMS.filter(i => i.scheduleStatus === "Not yet due").length; // 4
+    const dueByM12Count = total - notYetDue; // 7 due to have started by Month 12
+    const onPlanCount = completed + onTrack; // 3 of 7 completed or on track
+
+    return {
+      total,
+      completed,
+      onTrack,
+      atRisk,
+      behind,
+      notYetDue,
+      dueByM12Count,
+      onPlanCount
+    };
+  }
+
+  function computeStrategicKPIStatus(row) {
+    if (row.type === "compliance") {
+      if (row.actual >= 100) return { progressText: "Not applicable", statusLabel: "On track", tone: "green" };
+      if (row.actual >= 95) return { progressText: "Not applicable", statusLabel: "Watch", tone: "amber" };
+      return { progressText: "Not applicable", statusLabel: "Critical", tone: "red" };
+    }
+    const pct = row.higherIsBetter
+      ? ((row.actual - row.baseline) / (row.plan - row.baseline)) * 100
+      : ((row.baseline - row.actual) / (row.baseline - row.plan)) * 100;
+    const pctFmt = pct.toFixed(1).replace(/\.0$/, "") + "%";
+    if (pct >= 90) return { progressText: pctFmt, statusLabel: "On track", tone: "green" };
+    if (pct >= 60) return { progressText: pctFmt, statusLabel: "Watch", tone: "amber" };
+    return { progressText: pctFmt, statusLabel: "Critical", tone: "red" };
+  }
+
+  function getFilteredRoadmapItems() {
+    return ROADMAP_ITEMS.filter(item => {
+      if (state.rmHorizon !== "All" && item.horizon !== state.rmHorizon) return false;
+      if (state.rmWorkstream !== "All" && item.name !== state.rmWorkstream) return false;
+      if (state.rmStatus !== "All" && item.scheduleStatus !== state.rmStatus) return false;
+      return true;
+    });
+  }
+
+  function getFilteredRisks() {
+    return RISKS.filter(r => {
+      if (state.riskSeverity !== "All" && r.severity !== state.riskSeverity) return false;
+      if (state.riskCategory !== "All" && r.category !== state.riskCategory) return false;
+      if (state.riskWorkstream !== "All" && r.workstream !== state.riskWorkstream) return false;
+      return true;
+    });
+  }
+
+  // Render View-Specific Filter Bar
+  function renderFilters() {
+    const viewSelectHTML = `
+      <div class="filter-item view-select">
+        <label for="filterView">View</label>
+        <select id="filterView">
+          <option value="overview" ${state.view === "overview" ? "selected" : ""}>Programme Overview</option>
+          <option value="roadmap" ${state.view === "roadmap" ? "selected" : ""}>Roadmap &amp; Workstreams</option>
+          <option value="rid" ${state.view === "rid" ? "selected" : ""}>Risks, Issues &amp; Decisions</option>
+          <option value="brb" ${state.view === "brb" ? "selected" : ""}>Budget, Readiness &amp; Benefits</option>
+        </select>
+      </div>
+    `;
+
+    let extraFiltersHTML = "";
+
+    if (state.view === "roadmap") {
+      const wsOptions = ROADMAP_ITEMS.map(w =>
+        `<option value="${w.name}" ${state.rmWorkstream === w.name ? "selected" : ""}>${w.name}</option>`
+      ).join("");
+
+      extraFiltersHTML = `
+        <div class="filter-item">
+          <label for="filterHorizon">Horizon</label>
+          <select id="filterHorizon">
+            <option value="All" ${state.rmHorizon === "All" ? "selected" : ""}>All Horizons</option>
+            <option value="Setup" ${state.rmHorizon === "Setup" ? "selected" : ""}>Setup</option>
+            <option value="H1" ${state.rmHorizon === "H1" ? "selected" : ""}>H1 — Core</option>
+            <option value="H2" ${state.rmHorizon === "H2" ? "selected" : ""}>H2 — Adjacent Growth</option>
+            <option value="H3" ${state.rmHorizon === "H3" ? "selected" : ""}>H3 — Future Options</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filterWorkstream">Workstream</label>
+          <select id="filterWorkstream">
+            <option value="All" ${state.rmWorkstream === "All" ? "selected" : ""}>All Workstreams</option>
+            ${wsOptions}
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filterSchedStatus">Schedule Status</label>
+          <select id="filterSchedStatus">
+            <option value="All" ${state.rmStatus === "All" ? "selected" : ""}>All Statuses</option>
+            <option value="Completed" ${state.rmStatus === "Completed" ? "selected" : ""}>Completed</option>
+            <option value="On track" ${state.rmStatus === "On track" ? "selected" : ""}>On track</option>
+            <option value="At risk" ${state.rmStatus === "At risk" ? "selected" : ""}>At risk</option>
+            <option value="Behind schedule" ${state.rmStatus === "Behind schedule" ? "selected" : ""}>Behind schedule</option>
+            <option value="Not yet due" ${state.rmStatus === "Not yet due" ? "selected" : ""}>Not yet due</option>
+          </select>
+        </div>
+      `;
+    } else if (state.view === "rid" && state.ridTab === "risks") {
+      const wsUnique = [...new Set(RISKS.map(r => r.workstream))];
+      const wsOptions = wsUnique.map(w =>
+        `<option value="${w}" ${state.riskWorkstream === w ? "selected" : ""}>${w}</option>`
+      ).join("");
+
+      extraFiltersHTML = `
+        <div class="filter-item">
+          <label for="filterRiskSev">Severity</label>
+          <select id="filterRiskSev">
+            <option value="All" ${state.riskSeverity === "All" ? "selected" : ""}>All Severities</option>
+            <option value="High" ${state.riskSeverity === "High" ? "selected" : ""}>High</option>
+            <option value="Medium" ${state.riskSeverity === "Medium" ? "selected" : ""}>Medium</option>
+            <option value="Low" ${state.riskSeverity === "Low" ? "selected" : ""}>Low</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filterRiskCat">Category</label>
+          <select id="filterRiskCat">
+            <option value="All" ${state.riskCategory === "All" ? "selected" : ""}>All Categories</option>
+            <option value="Cybersecurity" ${state.riskCategory === "Cybersecurity" ? "selected" : ""}>Cybersecurity</option>
+            <option value="Privacy" ${state.riskCategory === "Privacy" ? "selected" : ""}>Privacy</option>
+            <option value="Data Governance" ${state.riskCategory === "Data Governance" ? "selected" : ""}>Data Governance</option>
+            <option value="Resilience" ${state.riskCategory === "Resilience" ? "selected" : ""}>Resilience</option>
+            <option value="Responsible AI" ${state.riskCategory === "Responsible AI" ? "selected" : ""}>Responsible AI</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filterRiskWs">Workstream</label>
+          <select id="filterRiskWs">
+            <option value="All" ${state.riskWorkstream === "All" ? "selected" : ""}>All Workstreams</option>
+            ${wsOptions}
+          </select>
+        </div>
+      `;
+    }
+
+    filtersEl.innerHTML = `
+      ${viewSelectHTML}
+      ${extraFiltersHTML}
+      <button type="button" class="btn-reset" id="btnReset">Reset Filters</button>
+    `;
+
+    // Bind filter events
+    document.getElementById("filterView").addEventListener("change", e => {
+      state.view = e.target.value;
+      closeModal();
+      renderAll();
+    });
+
+    if (document.getElementById("filterHorizon")) {
+      document.getElementById("filterHorizon").addEventListener("change", e => {
+        state.rmHorizon = e.target.value;
+        renderAll();
+      });
+    }
+    if (document.getElementById("filterWorkstream")) {
+      document.getElementById("filterWorkstream").addEventListener("change", e => {
+        state.rmWorkstream = e.target.value;
+        renderAll();
+      });
+    }
+    if (document.getElementById("filterSchedStatus")) {
+      document.getElementById("filterSchedStatus").addEventListener("change", e => {
+        state.rmStatus = e.target.value;
+        renderAll();
+      });
+    }
+    if (document.getElementById("filterRiskSev")) {
+      document.getElementById("filterRiskSev").addEventListener("change", e => {
+        state.riskSeverity = e.target.value;
+        renderAll();
+      });
+    }
+    if (document.getElementById("filterRiskCat")) {
+      document.getElementById("filterRiskCat").addEventListener("change", e => {
+        state.riskCategory = e.target.value;
+        renderAll();
+      });
+    }
+    if (document.getElementById("filterRiskWs")) {
+      document.getElementById("filterRiskWs").addEventListener("change", e => {
+        state.riskWorkstream = e.target.value;
+        renderAll();
+      });
+    }
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state.view = "overview";
+      state.ridTab = "risks";
+      state.rmHorizon = "All";
+      state.rmWorkstream = "All";
+      state.rmStatus = "All";
+      state.riskSeverity = "All";
+      state.riskCategory = "All";
+      state.riskWorkstream = "All";
+      state.sortField = "default";
+      state.sortDir = "asc";
+      closeModal();
+      renderAll();
+    });
+  }
+
+  // ==========================================
+  // VIEW A: PROGRAMME OVERVIEW
+  // ==========================================
+  function buildOverviewView() {
+    const sched = computeScheduleMetrics();
+    const overallReadiness = Math.round(READINESS.reduce((acc, r) => acc + r.score, 0) / READINESS.length);
+    const f = FINANCIALS;
+    const headroom = +(f.costLimitM24 - f.forecastTotalCostM24).toFixed(1);
+    const benPct = Math.round((f.realizedBenefitsM12 / f.plannedBenefitsM12) * 100);
+
+    const kpiCardsHTML = `
+      <button type="button" class="kpi-card status-amber" data-overview-kpi="g3">
+        <div>
+          <div class="kpi-top">
+            <span class="kpi-title">Current Decision Gate</span>
+            <span class="status-pill amber">Pending</span>
+          </div>
+          <div class="kpi-value compact-text">G3 — End of Q4</div>
+          <div class="kpi-meta">eKYC go/no-go decision</div>
+        </div>
+        <div class="kpi-bottom warn">CBE eKYC approval pending</div>
+      </button>
+
+      <button type="button" class="kpi-card status-red" data-overview-kpi="schedule">
+        <div>
+          <div class="kpi-top">
+            <span class="kpi-title">Activities on Plan</span>
+            <span class="status-pill red">${sched.behind} Behind · ${sched.atRisk} At risk</span>
+          </div>
+          <div class="kpi-value compact-text">${sched.onPlanCount} / ${sched.dueByM12Count} <span class="unit">due to start by M12</span></div>
+          <div class="kpi-meta">${sched.completed} completed · ${sched.onTrack} on track · ${sched.notYetDue} not yet due</div>
+        </div>
+        <div class="kpi-bottom crit">3 H1 workstreams behind Q4 plan</div>
+      </button>
+
+      <button type="button" class="kpi-card status-amber" data-overview-kpi="actual_spend">
+        <div>
+          <div class="kpi-top">
+            <span class="kpi-title">Actual Expenditure</span>
+            <span class="status-pill amber">+0.5 pts vs plan</span>
+          </div>
+          <div class="kpi-value">${f.actualSpendM12.toFixed(1)} <span class="unit">index pts</span></div>
+          <div class="kpi-meta">Planned M12: <strong>${f.plannedSpendM12.toFixed(1)} index pts</strong></div>
+        </div>
+        <div class="kpi-bottom">Illustrative cumulative spend</div>
+      </button>
+
+      <button type="button" class="kpi-card status-amber" data-overview-kpi="forecast_cost">
+        <div>
+          <div class="kpi-top">
+            <span class="kpi-title">Forecast Total Cost</span>
+            <span class="status-pill amber">${headroom.toFixed(1)} pts headroom</span>
+          </div>
+          <div class="kpi-value">${f.forecastTotalCostM24.toFixed(1)} <span class="unit">index pts</span></div>
+          <div class="kpi-meta">Plan: <strong>${f.plannedTotalCostM24.toFixed(1)}</strong> · Cost limit: <strong>${f.costLimitM24.toFixed(1)}</strong></div>
+        </div>
+        <div class="kpi-bottom warn">${headroom.toFixed(1)} index pts before cost limit</div>
+      </button>
+
+      <button type="button" class="kpi-card status-amber" data-overview-kpi="readiness">
+        <div>
+          <div class="kpi-top">
+            <span class="kpi-title">Organizational Readiness</span>
+            <span class="status-pill amber">Watch</span>
+          </div>
+          <div class="kpi-value">${overallReadiness}%</div>
+          <div class="kpi-meta">Equal-weighted 5-dimension avg</div>
+        </div>
+        <div class="kpi-bottom warn">Lowest: Legal &amp; compliance (55%)</div>
+      </button>
+
+      <button type="button" class="kpi-card status-amber" data-overview-kpi="benefits">
+        <div>
+          <div class="kpi-top">
+            <span class="kpi-title">Benefits Realization</span>
+            <span class="status-pill amber">Watch (${benPct}%)</span>
+          </div>
+          <div class="kpi-value compact-text">${f.realizedBenefitsM12} of ${f.plannedBenefitsM12} <span class="unit">index pts</span></div>
+          <div class="kpi-meta">Realization: <strong>${benPct}%</strong> (-2.0 pts vs plan)</div>
+        </div>
+        <div class="kpi-bottom">M24 planned benefit: 20 index pts</div>
+      </button>
+    `;
+
+    // Five Governance Gates Strip
+    const gateCardsHTML = GATES.map(g => {
+      let cardClass = "gate-card";
+      if (g.id === "G1" || g.id === "G2") cardClass += " elapsed-overdue";
+      if (g.id === "G3") cardClass += " current-gate";
+      const badgeText = g.id === "G3" ? "Current" : (g.statusTone === "red" ? "Elapsed · Overdue" : "Upcoming");
+      return `
+        <button type="button" class="${cardClass}" data-gate-id="${g.id}">
+          <div class="gate-card-top">
+            <span class="gate-id">${g.id} — End of ${g.quarter}</span>
+            <span class="status-pill ${g.statusTone}">${badgeText}</span>
+          </div>
+          <div class="gate-decision">${g.decision}</div>
+          <div class="gate-note">${g.shortStatus}</div>
+        </button>
+      `;
+    }).join("");
+
+    // Priority Workstreams requiring management attention
+    const priorityWS = ROADMAP_ITEMS.filter(w => w.priorityOverview);
+    const priorityRowsHTML = priorityWS.map(w => {
+      const tone = statusBadgeClass(w.scheduleStatus);
+      return `
+        <tr class="clickable-row" tabindex="0" data-ws-id="${w.id}">
+          <td><strong>${w.name}</strong><div style="font-size:10.5px; color:var(--text-muted);">${w.id === "lakehouse" ? "Decision by end of Q2 (M1); build after Year 2" : `Planned: Q${w.startQ}–Q${w.endQ}`}</div></td>
+          <td><span class="horizon-badge ${w.horizon}">${w.horizon}</span></td>
+          <td>
+            <div class="prog-cell">
+              <div class="prog-track"><div class="prog-fill ${tone}" style="width:${w.completion}%"></div></div>
+              <span class="prog-num">${w.completion}%</span>
+            </div>
+          </td>
+          <td><span class="status-pill ${tone}">${w.scheduleStatus}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    // Priority Exceptions
+    const exceptionsHTML = `
+      <button type="button" class="item-btn tone-amber" data-decision-id="DEC-G3">
+        <div>
+          <div class="item-title">Pending CBE approval for remote eKYC</div>
+          <div class="item-sub">Gate G3 (End Q4) — DFI connection &amp; approval pending; release fallback path if unconfirmed</div>
+        </div>
+        <span class="item-chevron" aria-hidden="true">&rsaquo;</span>
+      </button>
+      <button type="button" class="item-btn tone-amber" data-overview-kpi="forecast_cost">
+        <div>
+          <div class="item-title">Narrow cost-limit headroom (0.5 index points remaining)</div>
+          <div class="item-sub">Forecast total cost 19.5 vs. 18.0 plan and 20.0 cost limit</div>
+        </div>
+        <span class="item-chevron" aria-hidden="true">&rsaquo;</span>
+      </button>
+      <button type="button" class="item-btn tone-red" data-decision-id="DEC-G2">
+        <div>
+          <div class="item-title">Legal &amp; compliance readiness (55%) &amp; overdue G2 lakehouse decision</div>
+          <div class="item-sub">G2 lakehouse location ruling overdue; AGBG boundary awaits Executive sponsor approval</div>
+        </div>
+        <span class="item-chevron" aria-hidden="true">&rsaquo;</span>
+      </button>
+      <button type="button" class="item-btn tone-red" data-issue-id="ISS-02">
+        <div>
+          <div class="item-title">Three H1 workstreams behind Q4 plan &amp; 14 complaint cases at 80% alert</div>
+          <div class="item-sub">One customer record (85%), Journey measurement (80%) &amp; Complaint deadline control (75%)</div>
+        </div>
+        <span class="item-chevron" aria-hidden="true">&rsaquo;</span>
+      </button>
+    `;
+
+    // Management Actions
+    const actionsHTML = `
+      <button type="button" class="item-btn tone-amber" data-decision-id="DEC-G3">
+        <div>
+          <div class="item-title">Resolve G3 eKYC go/no-go</div>
+          <div class="item-sub">Confirm CBE/DFI status; release save-and-resume &amp; staff-assisted onboarding if pending</div>
+        </div>
+        <span class="item-chevron" aria-hidden="true">&rsaquo;</span>
+      </button>
+      <button type="button" class="item-btn tone-amber" data-overview-kpi="forecast_cost">
+        <div>
+          <div class="item-title">Protect the 20-point cost limit</div>
+          <div class="item-sub">Review delivery priorities, expenditure and Year 2 cost-to-serve recovery (2-pt M12 shortfall)</div>
+        </div>
+        <span class="item-chevron" aria-hidden="true">&rsaquo;</span>
+      </button>
+      <button type="button" class="item-btn tone-red" data-issue-id="ISS-02">
+        <div>
+          <div class="item-title">Intervene on 14 open complaints &amp; recover H1 workstreams</div>
+          <div class="item-sub">Escalate 14 cases near deadlines immediately; close Initiatives 1, 2 &amp; 5 in Q5</div>
+        </div>
+        <span class="item-chevron" aria-hidden="true">&rsaquo;</span>
+      </button>
+      <button type="button" class="item-btn tone-red" data-decision-id="DEC-G2">
+        <div>
+          <div class="item-title">Prioritize legal and compliance readiness</div>
+          <div class="item-sub">Complete overdue G2 lakehouse location decision and Executive sponsor AGBG boundary sign-off</div>
+        </div>
+        <span class="item-chevron" aria-hidden="true">&rsaquo;</span>
+      </button>
+    `;
+
+    return `
+      <div class="view-bar">
+        <div class="active-view-title">Programme Overview</div>
+        <div class="scope-note">Illustrative Month 12 snapshot — Section 9.4 roadmap (7 activities due by M12; 4 due Q5–Q8)</div>
+      </div>
+
+      <section class="kpi-grid-6" aria-label="Programme Health Scorecard">
+        ${kpiCardsHTML}
+      </section>
+
+      <section class="panel" aria-label="Governance Gates Q1 to Q8">
+        <div class="panel-header">
+          <h3 class="panel-title">Governance Gates (Q1–Q8)</h3>
+          <span class="panel-tag">Reporting Position: End of Q4 (Month 12)</span>
+        </div>
+        <div class="gate-timeline">
+          ${gateCardsHTML}
+        </div>
+      </section>
+
+      <section class="mid-grid-overview" aria-label="Priority Workstreams and Exceptions">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Priority Workstreams Requiring Attention</h3>
+            <button type="button" class="btn-inline" id="btnJumpRoadmap">Full Register</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Workstream</th>
+                  <th>Horizon</th>
+                  <th>M12 Completion</th>
+                  <th>Schedule Status</th>
+                </tr>
+              </thead>
+              <tbody>${priorityRowsHTML}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Priority Exceptions</h3>
+            <span class="panel-tag">Month 12 Escalations</span>
+          </div>
+          <div class="item-list">${exceptionsHTML}</div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Management Actions">
+        <div class="panel-header">
+          <h3 class="panel-title">Management Actions</h3>
+          <span class="panel-tag">PMO &amp; Transformation Office Priorities</span>
+        </div>
+        <div class="bottom-grid-2">
+          ${actionsHTML}
+        </div>
+      </section>
+    `;
+  }
+
+  // ==========================================
+  // VIEW B: ROADMAP & WORKSTREAMS
+  // ==========================================
+  function buildRoadmapView() {
+    const filteredItems = getFilteredRoadmapItems();
+
+    // Sort register
+    const sortedItems = [...filteredItems].sort((a, b) => {
+      if (state.sortField === "default") return 0;
+      let valA, valB;
+      if (state.sortField === "completion") {
+        valA = a.completion;
+        valB = b.completion;
+      } else if (state.sortField === "horizon") {
+        valA = a.horizon;
+        valB = b.horizon;
+      } else if (state.sortField === "status") {
+        valA = a.scheduleStatus;
+        valB = b.scheduleStatus;
+      } else {
+        valA = a.name;
+        valB = b.name;
+      }
+      if (valA < valB) return state.sortDir === "asc" ? -1 : 1;
+      if (valA > valB) return state.sortDir === "asc" ? 1 : -1;
+      return 0;
+    });
+
+    // Build SVG Gantt Chart (Exact Section 9.4 Page 47 timelines)
+    const rowH = 25;
+    const topPad = 40;
+    const bottomPad = 22;
+    const leftPad = 230;
+    const rightPad = 82;
+    const w = 1120;
+    const chartW = w - leftPad - rightPad;
+    const chartH = Math.max(1, filteredItems.length) * rowH;
+    const h = topPad + chartH + bottomPad;
+    const qW = chartW / 8;
+
+    const quarters = [
+      { q: 1, title: "Q1", sub: "M1–3", gate: "G1" },
+      { q: 2, title: "Q2", sub: "M4–6", gate: "G2" },
+      { q: 3, title: "Q3", sub: "M7–9", gate: null },
+      { q: 4, title: "Q4", sub: "M10–12", gate: "G3" },
+      { q: 5, title: "Q5", sub: "M13–15", gate: null },
+      { q: 6, title: "Q6", sub: "M16–18", gate: "G4" },
+      { q: 7, title: "Q7", sub: "M19–21", gate: null },
+      { q: 8, title: "Q8", sub: "M22–24", gate: "G5" }
+    ];
+
+    const qGridSVG = quarters.map((qObj, idx) => {
+      const x = leftPad + idx * qW;
+      return `
+        <rect x="${x}" y="${topPad}" width="${qW}" height="${chartH}" fill="${idx % 2 === 0 ? '#FAFBFD' : '#FFFFFF'}" />
+        <line x1="${x}" y1="${topPad - 15}" x2="${x}" y2="${topPad + chartH}" stroke="#E2E8EE" stroke-width="1" />
+        <text x="${x + qW / 2}" y="${topPad - 23}" text-anchor="middle" font-size="11" font-weight="700" fill="#11283B">${qObj.title}</text>
+        <text x="${x + qW / 2}" y="${topPad - 10}" text-anchor="middle" font-size="9.5" fill="#647483">${qObj.sub}</text>
+      `;
+    }).join("");
+
+    // Gate Markers on top & bottom axis
+    const gateMarkersSVG = quarters.filter(q => q.gate).map(qObj => {
+      const xEnd = leftPad + qObj.q * qW;
+      const isCurrent = qObj.gate === "G3";
+      return `
+        <g class="gantt-gate-marker" tabindex="0" role="button" data-gate-id="${qObj.gate}"
+           aria-label="Governance gate ${qObj.gate} at end of ${qObj.title}"
+           data-tip-title="Gate ${qObj.gate} — End of ${qObj.title}"
+           data-tip-body="Pass conditions and Month 12 status"
+           style="cursor:pointer;">
+          <polygon points="${xEnd},${topPad - 8} ${xEnd + 6},${topPad - 2} ${xEnd},${topPad + 4} ${xEnd - 6},${topPad - 2}"
+                   fill="${isCurrent ? '#B7791F' : '#11283B'}" />
+          <text x="${xEnd}" y="${topPad + chartH + 14}" text-anchor="middle" font-size="8" font-weight="700"
+                fill="${isCurrent ? '#B7791F' : '#11283B'}">${qObj.gate}</text>
+        </g>
+      `;
+    }).join("");
+
+    // Reporting Date Line at End of Q4 (x = leftPad + 4 * qW)
+    const xM12 = leftPad + 4 * qW;
+    const reportingLineSVG = `
+      <line x1="${xM12}" y1="${topPad - 6}" x2="${xM12}" y2="${topPad + chartH + 4}" stroke="#C0392B" stroke-width="2" stroke-dasharray="4,2" />
+      <rect x="${xM12 - 44}" y="2" width="88" height="15" rx="2" fill="#C0392B" />
+      <text x="${xM12}" y="12.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">End Q4 (M12)</text>
+    `;
+
+    const horizonColor = hCode => {
+      if (hCode === "H1") return "#117785";
+      if (hCode === "H2") return "#255880";
+      if (hCode === "H3") return "#6B7B8C";
+      return "#8E9AA6";
+    };
+
+    const ganttRowsSVG = filteredItems.map((item, idx) => {
+      const yRow = topPad + idx * rowH;
+      const yCenter = yRow + rowH / 2;
+      const barX = leftPad + (item.startQ - 1) * qW + 3;
+      const barW = (item.endQ - item.startQ + 1) * qW - 6;
+      const barH = 14;
+      const yBar = yCenter - barH / 2;
+      const fill = horizonColor(item.horizon);
+      const qLabel = item.id === "lakehouse" ? "Decision by end of Q2 (M1); build after Year 2" : (item.startQ === item.endQ ? `Q${item.startQ}` : `Q${item.startQ}–Q${item.endQ}`);
+
+      return `
+        <g class="gantt-item-row" tabindex="0" role="button" data-ws-id="${item.id}"
+           aria-label="${item.name} (${item.horizon}), ${qLabel}, ${item.completion}% complete, ${item.scheduleStatus}"
+           data-tip-title="${item.name} (${item.horizon})"
+           data-tip-body="Planned: ${qLabel} · M12 progress: ${item.completion}% · Status: ${item.scheduleStatus}"
+           style="cursor:pointer;">
+          <line x1="0" y1="${yRow + rowH}" x2="${w - rightPad}" y2="${yRow + rowH}" stroke="#EEF2F5" stroke-width="1" />
+          <text x="10" y="${yCenter + 4}" font-size="11" font-weight="600" fill="#14222E">${item.name}</text>
+          <text x="${leftPad - 10}" y="${yCenter + 3.5}" text-anchor="end" font-size="9.5" font-weight="700" fill="${fill}">${item.horizon}</text>
+          ${item.id === "lakehouse" ? `<polygon points="${leftPad + 8*qW},${yCenter-6} ${leftPad+8*qW+6},${yCenter} ${leftPad+8*qW},${yCenter+6} ${leftPad+8*qW-6},${yCenter}" fill="${fill}"/><text x="${leftPad+8*qW-10}" y="${yCenter+3.5}" text-anchor="end" font-size="10" font-weight="600" fill="#14222E">After Year 2 · 0%</text>` : `<rect x="${barX}" y="${yBar}" width="${barW}" height="${barH}" rx="2" fill="${fill}" opacity="0.88" /><text x="${barX + barW + 6}" y="${yCenter + 3.5}" font-size="10" font-weight="600" fill="#14222E">${item.completion}%</text>`}
+        </g>
+      `;
+    }).join("");
+
+    // Workstream Register Rows
+    const registerRowsHTML = sortedItems.map(item => {
+      const tone = statusBadgeClass(item.scheduleStatus);
+      const bTone = statusBadgeClass(item.budgetStatus);
+      const sTone = statusBadgeClass(item.scopeStatus);
+      const qLabel = item.id === "lakehouse" ? "Decision by end of Q2 (M1); build after Year 2" : (item.startQ === item.endQ ? `Q${item.startQ}` : `Q${item.startQ}–Q${item.endQ}`);
+      return `
+        <tr class="clickable-row" tabindex="0" data-ws-id="${item.id}">
+          <td>
+            <strong>${item.name}</strong>
+            <div style="font-size:10.5px; color:var(--text-muted);">${item.portfolioType} · Planned: ${qLabel}</div>
+          </td>
+          <td><span class="horizon-badge ${item.horizon}">${item.horizon}</span></td>
+          <td>${item.owner}</td>
+          <td>
+            <div class="prog-cell">
+              <div class="prog-track"><div class="prog-fill ${tone}" style="width:${item.completion}%"></div></div>
+              <span class="prog-num">${item.completion}%</span>
+            </div>
+          </td>
+          <td><span class="status-pill ${tone}">${item.scheduleStatus}</span></td>
+          <td><span class="status-pill ${bTone}">${item.budgetStatus}</span></td>
+          <td><span class="status-pill ${sTone}">${item.scopeStatus}</span></td>
+          <td>${item.nextMilestone}</td>
+          <td>${item.criticalDependency}</td>
+        </tr>
+      `;
+    }).join("");
+
+    const sortArrow = field => state.sortField === field ? (state.sortDir === "asc" ? " ▲" : " ▼") : "";
+
+    return `
+      <div class="view-bar">
+        <div class="active-view-title">Roadmap &amp; Workstreams</div>
+        <div class="scope-note">Planned timelines from final presentation, Appendix A8 (slide 64) — Three Horizons are concurrent innovation tracks</div>
+      </div>
+
+      <section class="panel" aria-label="Eight-Quarter Transformation Roadmap Gantt Chart">
+        <div class="panel-header">
+          <h3 class="panel-title">Eight-Quarter Transformation Roadmap (Final presentation, slide 64)</h3>
+          <div class="gantt-legend">
+            <span><span class="swatch" style="background:#8E9AA6;"></span>Setup</span>
+            <span><span class="swatch" style="background:#117785;"></span>H1 (Core)</span>
+            <span><span class="swatch" style="background:#255880;"></span>H2 (Adjacent Growth)</span>
+            <span><span class="swatch" style="background:#6B7B8C;"></span>H3 (Future Options)</span>
+            <span><span class="swatch" style="background:#C0392B;"></span>Reporting Date (End Q4)</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="auto" role="img" aria-label="Eight-quarter roadmap Gantt chart reproducing Section 9.4 timelines">
+            ${qGridSVG}
+            <line x1="${leftPad + chartW}" y1="${topPad - 15}" x2="${leftPad + chartW}" y2="${topPad + chartH}" stroke="#E2E8EE" stroke-width="1" />
+            ${ganttRowsSVG}
+            ${reportingLineSVG}
+            ${gateMarkersSVG}
+          </svg>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Workstream Management Register">
+        <div class="panel-header">
+          <h3 class="panel-title">Workstream Management Register (${sortedItems.length} of ${ROADMAP_ITEMS.length})</h3>
+          <span class="panel-tag">Schedule status reflects original plan vs. Month 12 illustrative progress</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="name">Workstream${sortArrow("name")}</th>
+                <th class="sortable" data-sort="horizon">Horizon${sortArrow("horizon")}</th>
+                <th>Governance Ownership (RACI)</th>
+                <th class="sortable" data-sort="completion">Completion${sortArrow("completion")}</th>
+                <th class="sortable" data-sort="status">Schedule Status${sortArrow("status")}</th>
+                <th>Budget Assessment</th>
+                <th>Scope Status</th>
+                <th>Next Milestone</th>
+                <th>Critical Dependency</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${registerRowsHTML || `<tr><td colspan="9" style="text-align:center; padding:16px; color:var(--text-secondary);">No workstreams match the selected filters.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    `;
+  }
+
+  // ==========================================
+  // VIEW C: RISKS, ISSUES & DECISIONS (Decluttered with Secondary Tabs)
+  // ==========================================
+  function buildRIDView() {
+    const filteredRisks = getFilteredRisks();
+    const totalHighRisks = RISKS.filter(r => r.severity === "High").length;
+    const filteredHighRisks = filteredRisks.filter(r => r.severity === "High").length;
+    const isRiskFiltered = filteredRisks.length !== RISKS.length;
+
+    const openIssuesCount = ISSUES.length;
+    const interventionDepsCount = DEPENDENCIES.filter(d => d.tone === "red" || d.tone === "amber").length;
+    const openDecisionsCount = DECISIONS.filter(d => d.tone === "red" || d.tone === "amber").length;
+
+    let tabContentHTML = "";
+
+    if (state.ridTab === "risks") {
+      // Zero-based horizontal bar chart showing count of risks in each severity category
+      const sevGroups = [
+        { label: "High", count: filteredRisks.filter(r => r.severity === "High").length, color: "#C0392B" },
+        { label: "Medium", count: filteredRisks.filter(r => r.severity === "Medium").length, color: "#B7791F" },
+        { label: "Low", count: filteredRisks.filter(r => r.severity === "Low").length, color: "#117785" }
+      ];
+
+      const w = 460, bh = 136, leftP = 75, rightP = 42, topP = 16, botP = 22;
+      const cW = w - leftP - rightP;
+      const cH = bh - topP - botP;
+      const maxAxis = 10;
+      const xScale = v => leftP + (v / maxAxis) * cW;
+      const rowStep = cH / sevGroups.length;
+      const ticks = [0, 2, 4, 6, 8, 10];
+
+      const gridSVG = ticks.map(t => {
+        const x = xScale(t);
+        return `
+          <line x1="${x}" y1="${topP}" x2="${x}" y2="${topP + cH}" stroke="#E5EBF0" stroke-width="1" />
+          <text x="${x}" y="${topP + cH + 14}" text-anchor="middle" font-size="10" fill="#647483">${t}</text>
+        `;
+      }).join("");
+
+      const barsSVG = sevGroups.map((g, idx) => {
+        const yCenter = topP + idx * rowStep + rowStep / 2;
+        const barW = (g.count / maxAxis) * cW;
+        return `
+          <g>
+            <text x="${leftP - 8}" y="${yCenter + 4}" text-anchor="end" font-size="11.5" font-weight="600" fill="#14222E">${g.label}</text>
+            <rect x="${leftP}" y="${yCenter - 8}" width="${cW}" height="16" fill="#F1F5F7" rx="2" />
+            <rect x="${leftP}" y="${yCenter - 8}" width="${barW}" height="16" fill="${g.color}" rx="2" />
+            <text x="${leftP + barW + 7}" y="${yCenter + 4}" font-size="11.5" font-weight="700" fill="${g.color}">${g.count}</text>
+          </g>
+        `;
+      }).join("");
+
+      const riskRowsHTML = filteredRisks.map(r => {
+        const sTone = r.severity === "High" ? "red" : (r.severity === "Medium" ? "amber" : "green");
+        return `
+          <tr class="clickable-row" tabindex="0" data-risk-id="${r.id}">
+            <td><strong>${r.id}</strong></td>
+            <td>${r.category}</td>
+            <td>${r.title}</td>
+            <td><span class="status-pill ${sTone}">${r.severity}</span></td>
+            <td style="font-size:11.5px;">${r.reportStatus}</td>
+            <td style="font-size:11.5px; color:var(--text-secondary);">${r.m12Status}</td>
+            <td>${r.workstream}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tabContentHTML = `
+        <div class="mid-grid-rid" style="margin-bottom:12px;">
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Risk Count by Severity (${filteredRisks.length} shown)</h3>
+              <span class="panel-tag">Zero-based count · Illustrative PMO ratings</span>
+            </div>
+            <div class="chart-container">
+              <svg viewBox="0 0 ${w} ${bh}" width="100%" height="auto" role="img" aria-label="Zero-based horizontal bar chart showing risk counts by severity">
+                ${gridSVG}
+                <line x1="${leftP}" y1="${topP}" x2="${leftP}" y2="${topP + cH}" stroke="#C5D0D8" stroke-width="1" />
+                ${barsSVG}
+              </svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Risk Governance &amp; Closure Posture</h3>
+              <span class="panel-tag">Illustrative Month 12 PMO assessment</span>
+            </div>
+            <ul class="modal-list" style="font-size:12px;">
+              <li><strong>Active risk posture:</strong> All 15 documented material risks from Section 9.2 remain open (0 closed). Proposed controls are distinguished from implemented and verified controls.</li>
+              <li><strong>Rs3 severity adjustment:</strong> Undefined recovery targets (Rs3) is rated <strong>Medium</strong> (revised from Low) because recovery objectives are a Gate G1 pass condition supporting Tier 1–3 banking services.</li>
+              <li><strong>Methodology reference:</strong> Full severity criteria (regulatory, operational, delivery and gate urgency) are documented in <em>Governance &amp; Provenance</em>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Material Risk Register — Section 9.2 (${filteredRisks.length} of ${RISKS.length} open)</h3>
+            <span class="panel-tag">Illustrative Month 12 PMO assessment</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Category</th>
+                  <th>Risk Description</th>
+                  <th>Severity</th>
+                  <th>Report Design Status</th>
+                  <th>Month 12 Status</th>
+                  <th>Workstream</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${riskRowsHTML || `<tr><td colspan="7" style="text-align:center; padding:14px; color:var(--text-secondary);">No risks match the selected filters.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else if (state.ridTab === "issues") {
+      const issueRowsHTML = ISSUES.map(iss => {
+        const pTone = iss.priority === "High" ? "red" : "amber";
+        const stTone = statusBadgeClass(iss.status);
+        return `
+          <tr class="clickable-row" tabindex="0" data-issue-id="${iss.id}">
+            <td><strong>${iss.id}</strong></td>
+            <td><strong>${iss.title}</strong><div style="font-size:10.5px; color:var(--text-muted);">${iss.reportRef}</div></td>
+            <td><span class="status-pill ${pTone}">${iss.priority}</span></td>
+            <td>${iss.owner}</td>
+            <td><span class="status-pill ${stTone}">${iss.status}</span></td>
+            <td>${iss.action}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tabContentHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Active Issue Register (${ISSUES.length} programme-wide issues)</h3>
+            <span class="panel-tag">Illustrative Month 12 PMO assessment</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Issue Description &amp; Reference</th>
+                  <th>Priority</th>
+                  <th>Proposed Owner</th>
+                  <th>Status</th>
+                  <th>Required Action</th>
+                </tr>
+              </thead>
+              <tbody>${issueRowsHTML}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else if (state.ridTab === "dependencies") {
+      const depRowsHTML = DEPENDENCIES.map(d => `
+        <tr class="${d.tone === 'red' || d.tone === 'amber' ? 'highlight-row' : ''}">
+          <td><strong>${d.dependent}</strong></td>
+          <td>${d.condition}</td>
+          <td><span class="status-pill ${d.tone === 'green' ? 'green' : (d.tone === 'red' ? 'red' : (d.tone === 'amber' ? 'amber' : 'grey'))}">${d.depType}</span></td>
+          <td><span class="status-pill ${d.tone}">${d.status}</span></td>
+          <td style="font-size:11.5px; color:var(--text-secondary);">${d.note}</td>
+        </tr>
+      `).join("");
+
+      tabContentHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Portfolio Dependency Register (${DEPENDENCIES.length} programme-wide dependencies)</h3>
+            <span class="panel-tag">Illustrative Month 12 PMO assessment · Part 11 &amp; Section 9.4</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dependent Activity</th>
+                  <th>Required Condition</th>
+                  <th>Type</th>
+                  <th>Readiness Status</th>
+                  <th>Month 12 Assessment</th>
+                </tr>
+              </thead>
+              <tbody>${depRowsHTML}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else if (state.ridTab === "decisions") {
+      const decisionCardsHTML = DECISIONS.map(dec => `
+        <button type="button" class="item-btn tone-${dec.tone}" data-decision-id="${dec.id}">
+          <div>
+            <div class="item-title">${dec.title} <span class="status-pill ${dec.tone}" style="margin-left:6px;">${dec.status}</span></div>
+            <div class="item-sub"><strong>${dec.timing}</strong> · ${dec.required}</div>
+            <div class="item-sub" style="color:var(--navy); margin-top:3px;"><strong>Authority (RACI):</strong> ${dec.authority}</div>
+          </div>
+          <span class="item-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+      `).join("");
+
+      tabContentHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Governance Decisions Register (${DECISIONS.length} programme-wide decisions)</h3>
+            <span class="panel-tag">Illustrative Month 12 PMO assessment · Sections 9.1, 9.4 &amp; RACI</span>
+          </div>
+          <div class="item-list">
+            ${decisionCardsHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="view-bar">
+        <div class="active-view-title">Risks, Issues &amp; Decisions</div>
+        <div class="scope-note">Risks (uncertain events) · Issues (active problems) · Dependencies (required conditions) · Decisions (governance approvals)</div>
+      </div>
+
+      <section class="kpi-grid-4" aria-label="Governance Summary">
+        <div class="kpi-card status-red" style="cursor:default;">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-title">${isRiskFiltered ? "Filtered Open Risks" : "Open Material Risks"}</span>
+              <span class="status-pill red">${filteredHighRisks} High</span>
+            </div>
+            <div class="kpi-value">${filteredRisks.length} <span class="unit">of ${RISKS.length}</span></div>
+          </div>
+          <div class="kpi-bottom">${isRiskFiltered ? `Programme total: ${RISKS.length} (${totalHighRisks} High)` : "Section 9.2 material risks (0 closed)"}</div>
+        </div>
+
+        <div class="kpi-card status-amber" style="cursor:default;">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-title">Active Issues (Programme)</span>
+              <span class="status-pill amber">3 High · 2 Medium</span>
+            </div>
+            <div class="kpi-value">${openIssuesCount}</div>
+          </div>
+          <div class="kpi-bottom">Programme-wide active issues</div>
+        </div>
+
+        <div class="kpi-card status-red" style="cursor:default;">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-title">Critical Dependencies</span>
+              <span class="status-pill red">2 Blocked/Overdue · 4 At risk</span>
+            </div>
+            <div class="kpi-value">${interventionDepsCount} <span class="unit">of ${DEPENDENCIES.length}</span></div>
+          </div>
+          <div class="kpi-bottom">Programme-wide dependencies needing action</div>
+        </div>
+
+        <div class="kpi-card status-red" style="cursor:default;">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-title">Outstanding Decisions</span>
+              <span class="status-pill red">1 Overdue · 2 Pending</span>
+            </div>
+            <div class="kpi-value">${openDecisionsCount} <span class="unit">of ${DECISIONS.length}</span></div>
+          </div>
+          <div class="kpi-bottom">G2 overdue; G3 &amp; AGBG pending; G4 upcoming</div>
+        </div>
+      </section>
+
+      <div class="subtab-bar" role="tablist" aria-label="Governance Registers">
+        <div class="subtab-group">
+          <button type="button" role="tab" aria-selected="${state.ridTab === 'risks'}" class="subtab-btn ${state.ridTab === 'risks' ? 'active' : ''}" data-rid-tab="risks">
+            Risks <span class="subtab-count">${filteredRisks.length}</span>
+          </button>
+          <button type="button" role="tab" aria-selected="${state.ridTab === 'issues'}" class="subtab-btn ${state.ridTab === 'issues' ? 'active' : ''}" data-rid-tab="issues">
+            Issues <span class="subtab-count">${ISSUES.length}</span>
+          </button>
+          <button type="button" role="tab" aria-selected="${state.ridTab === 'dependencies'}" class="subtab-btn ${state.ridTab === 'dependencies' ? 'active' : ''}" data-rid-tab="dependencies">
+            Dependencies <span class="subtab-count">${DEPENDENCIES.length}</span>
+          </button>
+          <button type="button" role="tab" aria-selected="${state.ridTab === 'decisions'}" class="subtab-btn ${state.ridTab === 'decisions' ? 'active' : ''}" data-rid-tab="decisions">
+            Decisions <span class="subtab-count">${DECISIONS.length}</span>
+          </button>
+        </div>
+        <span class="panel-tag">${state.ridTab === "risks" ? "Risk filters above apply to the Risks register" : "Programme-wide register"}</span>
+      </div>
+
+      ${tabContentHTML}
+    `;
+  }
+
+  // ==========================================
+  // VIEW D: BUDGET, READINESS & BENEFITS
+  // ==========================================
+  function buildBRBView() {
+    const f = FINANCIALS;
+    const spendVar = +(f.actualSpendM12 - f.plannedSpendM12).toFixed(1);
+    const forecastVar = +(f.forecastTotalCostM24 - f.plannedTotalCostM24).toFixed(1);
+    const headroom = +(f.costLimitM24 - f.forecastTotalCostM24).toFixed(1);
+    const benPct = Math.round((f.realizedBenefitsM12 / f.plannedBenefitsM12) * 100);
+    const benShortfall = +(f.plannedBenefitsM12 - f.realizedBenefitsM12).toFixed(1);
+    const condROI = (((f.plannedBenefitsM24 - f.forecastTotalCostM24) / f.forecastTotalCostM24) * 100).toFixed(1);
+
+    const overallReadiness = Math.round(READINESS.reduce((acc, r) => acc + r.score, 0) / READINESS.length);
+
+    // Budget Bullet Chart (Zero-based 0 to 25 index points)
+    const bw = 540, bh = 175, bLeft = 175, bRight = 56, bTop = 22, bBot = 24;
+    const bChartW = bw - bLeft - bRight;
+    const bChartH = bh - bTop - bBot;
+    const maxIdx = 25;
+    const bxScale = v => bLeft + (v / maxIdx) * bChartW;
+
+    const budgetRows = [
+      { label: "M12 Planned Spend", val: f.plannedSpendM12, color: "#8E9AA6" },
+      { label: "M12 Illustrative Actual", val: f.actualSpendM12, color: "#117785" },
+      { label: "M24 Planned Total Cost", val: f.plannedTotalCostM24, color: "#8E9AA6" },
+      { label: "M24 Forecast Total Cost", val: f.forecastTotalCostM24, color: "#B7791F" }
+    ];
+    const bRowStep = bChartH / budgetRows.length;
+
+    const bTicks = [0, 5, 10, 15, 20, 25];
+    const bGridSVG = bTicks.map(t => {
+      const x = bxScale(t);
+      const isBE = t === 20;
+      return `
+        <line x1="${x}" y1="${bTop - 4}" x2="${x}" y2="${bTop + bChartH}"
+              stroke="${isBE ? '#C0392B' : '#E5EBF0'}" stroke-width="${isBE ? '2' : '1'}"
+              ${isBE ? 'stroke-dasharray="4,2"' : ''} />
+        <text x="${x}" y="${bTop + bChartH + 15}" text-anchor="middle" font-size="10"
+              font-weight="${isBE ? '700' : '400'}" fill="${isBE ? '#C0392B' : '#647483'}">${t}</text>
+      `;
+    }).join("");
+
+    const bBarsSVG = budgetRows.map((r, idx) => {
+      const yCenter = bTop + idx * bRowStep + bRowStep / 2;
+      const barW = (r.val / maxIdx) * bChartW;
+      return `
+        <g>
+          <text x="${bLeft - 8}" y="${yCenter + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#14222E">${r.label}</text>
+          <rect x="${bLeft}" y="${yCenter - 8}" width="${bChartW}" height="16" fill="#F1F5F7" rx="2" />
+          <rect x="${bLeft}" y="${yCenter - 8}" width="${barW}" height="16" fill="${r.color}" rx="2" />
+          <text x="${bLeft + barW + 6}" y="${yCenter + 4}" font-size="11" font-weight="700" fill="${r.color}">${r.val.toFixed(1)}</text>
+        </g>
+      `;
+    }).join("");
+
+    // Readiness Bars (Neutral bars; lowest dimension highlighted)
+    const readinessHTML = READINESS.map(r => {
+      return `
+        <button type="button" class="readiness-row ${r.lowest ? 'lowest' : ''}" data-readiness-id="${r.id}">
+          <div class="readiness-head">
+            <span class="readiness-name">${r.dimension} ${r.lowest ? '<span class="status-pill red" style="margin-left:6px;">Lowest</span>' : ''}</span>
+            <span style="font-weight:700; color:var(--navy);">${r.score}%</span>
+          </div>
+          <div class="prog-track" style="height:8px;">
+            <div class="prog-fill ${r.lowest ? 'red' : ''}" style="width:${r.score}%"></div>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    // Benefits Realization Bullet SVG (0 to 14 index points for M12 comparison)
+    const benW = 520, benH = 78, benL = 165, benR = 55, benT = 16, benB = 20;
+    const benCW = benW - benL - benR;
+    const benScale = v => benL + (v / 14) * benCW;
+    const benTicks = [0, 2, 4, 6, 8, 10, 12, 14];
+    const benGrid = benTicks.map(t => {
+      const x = benScale(t);
+      const isPlan = t === f.plannedBenefitsM12;
+      return `
+        <line x1="${x}" y1="${benT}" x2="${x}" y2="${benT + 32}" stroke="${isPlan ? '#11283B' : '#E5EBF0'}" stroke-width="${isPlan ? '2' : '1'}" />
+        <text x="${x}" y="${benT + 46}" text-anchor="middle" font-size="10" font-weight="${isPlan ? '700' : '400'}" fill="${isPlan ? '#11283B' : '#647483'}">${t} pts</text>
+      `;
+    }).join("");
+
+    // Strategic Outcomes Tracking Table (identical to Dashboard A)
+    const outcomeRowsHTML = STRATEGIC_OUTCOMES_M12.map(row => {
+      const st = computeStrategicKPIStatus(row);
+      const fmt = v => row.unit === "%" ? v + "%" : (row.unit === "days" ? v + " days" : v);
+      return `
+        <tr>
+          <td><strong>${row.name}</strong></td>
+          <td>${fmt(row.plan)}</td>
+          <td><strong>${fmt(row.actual)}</strong></td>
+          <td>${fmt(row.target24)}</td>
+          <td>${st.progressText}</td>
+          <td><span class="status-pill ${st.tone}">${st.statusLabel}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    return `
+      <div class="view-bar">
+        <div class="active-view-title">Budget, Readiness &amp; Benefits</div>
+        <div class="scope-note">Illustrative index-point monitoring only (baseline = 100); separate financial case: $5.2M two-year TCO, $9.3M five-year TCO; no payback from savings alone within five years.</div>
+      </div>
+
+      <section class="kpi-grid-6" aria-label="Financial and Readiness Scorecard">
+        <button type="button" class="kpi-card status-amber" data-fin-id="spend_m12">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-title">M12 Actual Expenditure</span>
+              <span class="status-pill amber">+${spendVar} pts</span>
+            </div>
+            <div class="kpi-value">8.5 <span class="unit">index pts</span></div>
+            <div class="kpi-meta">Planned M12: <strong>8.0 index pts</strong></div>
+          </div>
+          <div class="kpi-bottom">0.5 index pts above M12 plan</div>
+        </button>
+
+        <button type="button" class="kpi-card status-amber" data-fin-id="forecast_m24">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-title">Forecast Total Cost (M24)</span>
+              <span class="status-pill amber">+${forecastVar} pts</span>
+            </div>
+            <div class="kpi-value">19.5 <span class="unit">index pts</span></div>
+            <div class="kpi-meta">Planned M24: <strong>18.0 index pts</strong></div>
+          </div>
+          <div class="kpi-bottom">1.5 index pts above M24 plan</div>
+        </button>
+
+        <button type="button" class="kpi-card status-amber" data-fin-id="headroom">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-title">Cost-limit Headroom</span>
+              <span class="status-pill amber">Watch</span>
+            </div>
+            <div class="kpi-value">0.5 <span class="unit">index pts</span></div>
+            <div class="kpi-meta">Conditional threshold: <strong>20.0 pts</strong></div>
+          </div>
+          <div class="kpi-bottom warn">Not an approved spending budget</div>
+        </button>
+
+        <button type="button" class="kpi-card status-amber" data-fin-id="roi_cond">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-title">Index-point ROI (not the financial case)</span>
+              <span class="status-pill amber">Conditional</span>
+            </div>
+            <div class="kpi-value">~${condROI}%</div>
+            <div class="kpi-meta">Assumes 20.0 M24 benefit pts</div>
+          </div>
+          <div class="kpi-bottom">The financial case is the TCO model: no payback from savings alone</div>
+        </button>
+
+        <button type="button" class="kpi-card status-amber" data-fin-id="benefits_m12">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-title">M12 Benefits Realized</span>
+              <span class="status-pill amber">${benPct}%</span>
+            </div>
+            <div class="kpi-value compact-text">8 of 10 <span class="unit">index pts</span></div>
+            <div class="kpi-meta">Shortfall: <strong>${benShortfall.toFixed(1)} index pts</strong></div>
+          </div>
+          <div class="kpi-bottom">Recovery required in Year 2</div>
+        </button>
+
+        <button type="button" class="kpi-card status-amber" data-overview-kpi="readiness">
+          <div>
+            <div class="kpi-top">
+              <span class="kpi-title">Organizational Readiness</span>
+              <span class="status-pill amber">Watch</span>
+            </div>
+            <div class="kpi-value">${overallReadiness}%</div>
+            <div class="kpi-meta">Equal-weighted 5-dimension avg</div>
+          </div>
+          <div class="kpi-bottom warn">Illustrative PMO assumption</div>
+        </button>
+      </section>
+
+      <section class="mid-grid-brb" aria-label="Budget Comparison and Organizational Readiness">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Programme Expenditure &amp; Cost Limit (Index Points)</h3>
+            <button type="button" class="btn-inline" id="btnCostCategories">Cost Categories &amp; Sensitivity</button>
+          </div>
+          <div class="chart-container">
+            <svg viewBox="0 0 ${bw} ${bh}" width="100%" height="auto" role="img" aria-label="Zero-based budget comparison bullet chart in index points">
+              ${bGridSVG}
+              <text x="${bxScale(20)}" y="${bTop - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#C0392B">Cost Limit (20.0)</text>
+              ${bBarsSVG}
+            </svg>
+          </div>
+          <div class="banner-callout">
+            <span><strong>0.5 index points of cost-limit headroom remaining</strong> — illustrative cost limit only (not an approved expenditure budget, remaining cash or proof of financial payback).</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Organizational Readiness (Illustrative Equal-Weighted Avg: ${overallReadiness}%)</h3>
+            <span class="panel-tag">Illustrative PMO Assessment Assumptions</span>
+          </div>
+          <div class="readiness-list">
+            ${readinessHTML}
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-grid-2" aria-label="Benefits Realization and Strategic Outcomes">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Cumulative Benefits Realization (Month 12)</h3>
+            <span class="panel-tag">8 of 10 Index Points (80%)</span>
+          </div>
+          <div class="chart-container">
+            <svg viewBox="0 0 ${benW} ${benH}" width="100%" height="auto" role="img" aria-label="Benefits realization bullet chart showing 8 of 10 index points realized">
+              ${benGrid}
+              <text x="${benL - 8}" y="${benT + 20}" text-anchor="end" font-size="11.5" font-weight="600" fill="#14222E">M12 Realized Benefit</text>
+              <rect x="${benL}" y="${benT + 8}" width="${benCW}" height="16" fill="#F1F5F7" rx="2" />
+              <rect x="${benL}" y="${benT + 8}" width="${(f.realizedBenefitsM12 / 14) * benCW}" height="16" fill="#B7791F" rx="2" />
+              <text x="${benScale(f.plannedBenefitsM12)}" y="${benT - 4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#11283B">M12 Plan (10.0)</text>
+              <text x="${benScale(f.realizedBenefitsM12) + 7}" y="${benT + 20}" font-size="11" font-weight="700" fill="#B7791F">8 pts (80%)</text>
+            </svg>
+          </div>
+          <div class="modal-section" style="margin-top:8px; margin-bottom:0;">
+            <div class="modal-section-title">Benefit Ramp &amp; Monetization Boundary (Section 9.3)</div>
+            <p class="modal-text" style="font-size:12px;">
+              <strong>Simplified benefit ramp:</strong> M12 planned = 10.0 index pts; Year 2 planned incremental = 10.0 index pts; Month 24 cumulative = 20.0 index pts.<br>
+              <strong>Boundary:</strong> Only cost-to-serve reduction is represented in this illustrative index-point model; FCR savings, additional accounts, faster onboarding and avoided regulatory penalties are tracked below without double-counting.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Strategic Outcomes Tracking (Month 12)</h3>
+            <span class="panel-tag">Consistent with Leadership Outcome Dashboard</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Strategic Outcome</th>
+                  <th>M12 Plan</th>
+                  <th>M12 Actual</th>
+                  <th>M24 Target</th>
+                  <th>Improvement</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>${outcomeRowsHTML}</tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  // ==========================================
+  // DRILL-DOWN MODALS
+  // ==========================================
+  function labelGateReferences(root) {
+    const tag = s => s.replace(/\bG([245])\b(?!\s*\(= Milestone)/g, (_, n) => `G${n} (= Milestone M${({2:1,4:2,5:3})[n]})`);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) { const node = walker.currentNode; node.nodeValue = tag(node.nodeValue); }
+    root.querySelectorAll('[data-tip-title], [data-tip-body], [aria-label]').forEach(el => {
+      ['data-tip-title','data-tip-body','aria-label'].forEach(attr => { if (el.hasAttribute(attr)) el.setAttribute(attr, tag(el.getAttribute(attr))); });
+    });
+  }
+
+  function openModal(kicker, title, bodyHTML, triggerEl) {
+    lastTriggerEl = triggerEl || document.activeElement;
+    modalKickerEl.textContent = kicker;
+    modalTitleEl.textContent = title;
+    modalBodyEl.innerHTML = bodyHTML;
+    labelGateReferences(modalEl);
+    modalEl.classList.add("open");
+    modalCloseBtn.focus();
+  }
+
+  function closeModal() {
+    modalEl.classList.remove("open");
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+      lastTriggerEl.focus();
+    }
+  }
+
+  function showMethodologyModal(triggerEl) {
+    openModal(
+      "Governance & Data Provenance",
+      "Authoritative Data Provenance & Assessment Methodologies",
+      `
+        <div class="modal-section">
+          <div class="modal-section-title">1. Data Provenance Categories</div>
+          <ul class="modal-list">
+            <li><strong>Project-defined content:</strong> Strategic KPIs and targets (Section 4.2), transformation initiatives (Section 6), planned roadmap and milestone dates (Section 9.4, p. 47), 15 material risks and proposed controls (Section 9.2), dependency relationships (Part 11), governance decisions (Sections 9.1 &amp; 9.4) and revised illustrative index-point monitoring assumptions (distinct from the final presentation’s dollar-based TCO case).</li>
+            <li><strong>Illustrative Month 12 observations:</strong> Sample workstream completion percentages, cumulative expenditure (8.5 vs. 8.0 index pts) and forecast (19.5 index pts), realized benefits (8.0 of 10.0 index pts), organizational readiness scores, strategic outcome actuals and 14 open complaints reaching the 80% internal alert threshold (Sections 10.1–10.3).</li>
+            <li><strong>Additional illustrative PMO assessments:</strong> Risk severity ratings (High/Medium/Low), Month 12 mitigation progress labels, issue statuses, revised completion forecasts, dependency readiness, outstanding decision statuses and workstream-level budget/scope assessments.</li>
+            <li><strong>Proposed governance roles:</strong> Accountable (A), Responsible (R), Consulted (C) and Informed (I) roles derived from the Section 9.4 RACI matrix (p. 48) or introduced as proposed operational ownership. This dashboard is an illustrative prototype and is not connected to live MBE systems.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">2. Separate Classification Methodologies</div>
+          <ul class="modal-list">
+            <li><strong>Schedule status:</strong> <em>Completed</em> (Green: finished), <em>On track</em> (Green: progressing within planned quarter window), <em>At risk</em> (Amber: constrained by external dependency), <em>Behind schedule</em> (Red: planned completion quarter reached with incomplete work), <em>Not yet due</em> (Grey: planned start in Q5–Q8).</li>
+            <li><strong>Risk severity (Illustrative PMO rating):</strong> Assessed across potential regulatory consequences, customer/operational impact, impact on programme delivery and urgency relative to gates G1–G5. <em>Rs3 (Undefined recovery targets)</em> is rated Medium because recovery objectives are a Gate G1 pass condition supporting Tier 1–3 banking services.</li>
+            <li><strong>Risk mitigation vs. closure:</strong> A proposed control is not automatically an implemented control; an implemented control is not automatically a verified effective control; and a mitigated risk is not automatically closed. All 15 risks remain open.</li>
+            <li><strong>Strategic KPI achievement:</strong> Higher-is-better: (Actual &minus; Baseline) &divide; (Period Plan &minus; Baseline) &times; 100; Lower-is-better: (Baseline &minus; Actual) &divide; (Baseline &minus; Period Plan) &times; 100 (Green &ge;90%, Amber 60–&lt;90%, Red &lt;60%). Complaint compliance: Green 100%, Amber 95–&lt;100%, Red &lt;95%.</li>
+            <li><strong>Organizational readiness:</strong> Equal-weighted average across five dimensions ((70+75+65+80+55)&divide;5 = 69%) as an illustrative PMO assessment assumption; Legal and compliance (55%) is highlighted as the lowest-scoring dimension.</li>
+          </ul>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showGateModal(gateId, triggerEl) {
+    const g = GATES.find(x => x.id === gateId);
+    if (!g) return;
+    const condsHTML = g.passConditions.map(c => `<li>${c}</li>`).join("");
+    openModal(
+      `Governance Gate · ${g.reportRef}`,
+      `${g.id} — ${g.decision}`,
+      `
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <div class="modal-stat-label">Planned Timing</div>
+            <div class="modal-stat-val">${g.timing}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Illustrative Month 12 Status</div>
+            <div class="modal-stat-val">${g.shortStatus}</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Pass Conditions (Section 9.4)</div>
+          <ul class="modal-list">${condsHTML}</ul>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Month 12 Assessment</div>
+          <p class="modal-text">${g.currentStatus}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Dependencies</div>
+          <p class="modal-text">${g.dependencies}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Required Management Action</div>
+          <p class="modal-text">${g.requiredAction}</p>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showWorkstreamModal(wsId, triggerEl) {
+    const item = ROADMAP_ITEMS.find(x => x.id === wsId);
+    if (!item) return;
+    const qLabel = item.id === "lakehouse" ? "Decision by end of Q2 (M1); build after Year 2" : (item.startQ === item.endQ ? `Q${item.startQ}` : `Q${item.startQ}–Q${item.endQ}`);
+    openModal(
+      `${item.horizon} · ${item.portfolioType} (Section 9.4, p. 47)`,
+      item.name,
+      `
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <div class="modal-stat-label">Original Planned Timeline</div>
+            <div class="modal-stat-val">${qLabel}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Illustrative PMO Forecast</div>
+            <div class="modal-stat-val" style="font-size:12px;">${item.revisedForecastEnd}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Month 12 Illustrative Progress</div>
+            <div class="modal-stat-val">${item.completion}% (${item.scheduleStatus})</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Governance Ownership (RACI)</div>
+            <div class="modal-stat-val" style="font-size:12px;">${item.owner}</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Initiative Objective</div>
+          <p class="modal-text">${item.objective}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Dependencies &amp; Related Strategic KPIs</div>
+          <p class="modal-text"><strong>Dependencies:</strong> ${item.criticalDependency}<br>
+          <strong>Related strategic KPIs:</strong> ${item.relatedKPIs}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Month 12 Delivery Assessment</div>
+          <p class="modal-text">${item.concerns}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Required Management Action</div>
+          <p class="modal-text">${item.action}</p>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showRiskModal(riskId, triggerEl) {
+    const r = RISKS.find(x => x.id === riskId);
+    if (!r) return;
+    const controlsHTML = r.controlsList.map(c => `<li>${c}</li>`).join("");
+    openModal(
+      `Material Risk · ${r.category} (${r.id}) · ${r.reportRef}`,
+      r.title,
+      `
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <div class="modal-stat-label">Severity (Illustrative PMO Rating)</div>
+            <div class="modal-stat-val">${r.severity} (Risk status: Open)</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Related Workstream &amp; Gate</div>
+            <div class="modal-stat-val" style="font-size:12px;">${r.workstream} (${r.gate})</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Report Design Status</div>
+            <div class="modal-stat-val" style="font-size:12px;">${r.reportStatus}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Illustrative Month 12 Status</div>
+            <div class="modal-stat-val" style="font-size:12px;">${r.m12Status}</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Proposed Governance Ownership (RACI)</div>
+          <p class="modal-text">${r.owner}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Potential Delivery &amp; Regulatory Impact</div>
+          <p class="modal-text">${r.impact}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Documented Controls &amp; Required Mitigation (Section 9.2)</div>
+          <ul class="modal-list">${controlsHTML}</ul>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showIssueModal(issueId, triggerEl) {
+    const iss = ISSUES.find(x => x.id === issueId);
+    if (!iss) return;
+    openModal(
+      `Active Issue · ${iss.id} · ${iss.reportRef}`,
+      iss.title,
+      `
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <div class="modal-stat-label">Priority &amp; Status</div>
+            <div class="modal-stat-val">${iss.priority} · ${iss.status}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Proposed Owner</div>
+            <div class="modal-stat-val" style="font-size:12px;">${iss.owner}</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Traceability &amp; Source Basis</div>
+          <p class="modal-text">${iss.basis}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Delivery &amp; Outcome Impact</div>
+          <p class="modal-text">${iss.impact}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Recommended Corrective Action</div>
+          <p class="modal-text">${iss.action}</p>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showDecisionModal(decId, triggerEl) {
+    const dec = DECISIONS.find(x => x.id === decId);
+    if (!dec) return;
+    openModal(
+      `Governance Decision · ${dec.reportRef}`,
+      dec.title,
+      `
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <div class="modal-stat-label">Timing</div>
+            <div class="modal-stat-val" style="font-size:12px;">${dec.timing}</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Current Status</div>
+            <div class="modal-stat-val" style="font-size:12px;">${dec.status}</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Decision Authority (Section 9.4 RACI)</div>
+          <p class="modal-text">${dec.authority}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Decision Criteria &amp; Conditions</div>
+          <p class="modal-text">${dec.required}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Contingency / Fallback Path</div>
+          <p class="modal-text">${dec.contingency}</p>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showReadinessModal(readId, triggerEl) {
+    const r = READINESS.find(x => x.id === readId);
+    if (!r) return;
+    openModal(
+      "Organizational Readiness Dimension (Illustrative PMO Assumption)",
+      `${r.dimension} — ${r.score}%`,
+      `
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <div class="modal-stat-label">Illustrative Dimension Score</div>
+            <div class="modal-stat-val">${r.score}% (Equal-weighted avg: 69%)</div>
+          </div>
+          <div class="modal-stat">
+            <div class="modal-stat-label">Proposed Owner</div>
+            <div class="modal-stat-val" style="font-size:12px;">${r.owner}</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Assessment Definition</div>
+          <p class="modal-text">${r.definition}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Relevant Readiness Requirements &amp; Activities</div>
+          <p class="modal-text">${r.activities}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Required Corrective Action</div>
+          <p class="modal-text">${r.improvement}</p>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showAllReadinessModal(triggerEl) {
+    const overallReadiness = Math.round(READINESS.reduce((acc, r) => acc + r.score, 0) / READINESS.length);
+    const rows = READINESS.map(r => `
+      <tr>
+        <td><strong>${r.dimension}</strong></td>
+        <td><strong>${r.score}%</strong></td>
+        <td>${r.owner}</td>
+        <td>${r.improvement}</td>
+      </tr>
+    `).join("");
+
+    openModal(
+      "Organizational Readiness Overview (Illustrative PMO Assumption)",
+      `Programme Readiness Score — ${overallReadiness}% (Equal-Weighted Average)`,
+      `
+        <div class="modal-section">
+          <div class="modal-section-title">Calculation &amp; Illustrative Assessment Assumption</div>
+          <p class="modal-text">Calculated as the equally weighted average across five dimensions: (70% + 75% + 65% + 80% + 55%) &divide; 5 = <strong>69%</strong>. Equal weighting and dimension scores are illustrative PMO assessment assumptions rather than results from a completed staff survey or audit.</p>
+        </div>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Score</th>
+              <th>Proposed Owner</th>
+              <th>Key Focus</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `,
+      triggerEl
+    );
+  }
+
+  function showFinancialModal(finId, triggerEl) {
+    if (finId === "cost_categories") {
+      openModal(
+        "Section 9.3 — TCO, ROI & Cost Limit Sensitivity",
+        "Cost Categories & Cost Limit Sensitivity",
+        `
+          <div class="modal-section">
+            <div class="modal-section-title">Three Principal Cost Categories (Index-Based Model)</div>
+            <ul class="modal-list">
+              <li><strong>1. Implementation costs:</strong> Integration effort on MuleSoft and Kafka, customer-record matching, Dynamics 365 complaint configuration, AWS front end, security testing, legal advice and controlled AI pilot build.</li>
+              <li><strong>2. Recurring technology costs:</strong> Ongoing AWS hosting, private connectivity, (lakehouse build and capacity excluded from two-year TCO), Dynamics 365/MuleSoft/Kafka licensing and monitoring tools.</li>
+              <li><strong>3. Change management and people costs:</strong> Role-based staff training, branch assisted-onboarding enablement, Transformation Office governance and cloud/integration/AI upskilling.</li>
+            </ul>
+            <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">All financial figures are expressed in index points (annual baseline cost-to-serve = 100); The presentation separately provides a dollar-based TCO estimate; no vendor quotes are available.</p>
+          </div>
+          <div class="modal-section">
+            <div class="modal-section-title">Cost Limit &amp; Downside Sensitivity</div>
+            <ul class="modal-list">
+              <li><strong>Base forecast case (conditional):</strong> Planned Month 24 cumulative benefit of 20.0 index points vs. 19.5-point forecast total cost yields an indicative ROI of (20.0 &minus; 19.5) &divide; 19.5 &times; 100 &approx; <strong>2.6%</strong>, conditional on achieving 20.0 cumulative benefit points by Month 24.</li>
+              <li><strong>Downside sensitivity (if M12 shortfall is not recovered):</strong> If Year 2 delivers only its originally planned 10.0 index points without recovering the 2.0-point Month 12 shortfall, cumulative Month 24 benefits equal <strong>18.0 index points</strong> against a forecast total cost of <strong>19.5 index points</strong> (net shortfall of 1.5 index points; conditional ROI &approx; <strong>&minus;7.7%</strong>).</li>
+            </ul>
+          </div>
+        `,
+        triggerEl
+      );
+      return;
+    }
+
+    const details = {
+      spend_m12: {
+        title: "Month 12 Cumulative Expenditure — 8.5 Index Points",
+        calc: "8.5 illustrative actual &minus; 8.0 planned = +0.5 index points above Month 12 plan.",
+        classif: "Illustrative Month 12 cumulative expenditure against an annual baseline cost-to-serve of 100 index points (Section 9.3 & Section 10.3).",
+        implication: "Requires expenditure discipline across remaining Horizon 1 completion and Horizon 2 mobilization."
+      },
+      forecast_m24: {
+        title: "Forecast Total Transformation Cost — 19.5 Index Points",
+        calc: "19.5 forecast &minus; 18.0 planned = +1.5 index points above Month 24 plan.",
+        classif: "Illustrative Month 24 forecast total transformation cost across implementation, recurring technology and change management.",
+        implication: "Leaves 0.5 index points of headroom before the 20.0-point cost limit."
+      },
+      headroom: {
+        title: "Remaining Cost-limit Headroom — 0.5 Index Points",
+        calc: "20.0 cost limit &minus; 19.5 forecast total cost = 0.5 index points.",
+        classif: "Conditional on realizing 20.0 cumulative benefit points by Month 24. It is not an approved expenditure budget, remaining cash, guaranteed funding or proof of financial payback.",
+        implication: "Any additional cost overrun above 0.5 index points breaches the original Month 24 cost limit."
+      },
+      roi_cond: {
+        title: "Index-point ROI (not the financial case) — ~2.6%",
+        calc: "(20.0 planned M24 benefit &minus; 19.5 forecast cost) &divide; 19.5 &times; 100 = 2.56% (~2.6%).",
+        classif: "Conditional forecast assuming Year 2 recovers the 2.0-point Month 12 benefit shortfall. If Year 2 delivers only its planned 10.0 points without shortfall recovery, total cumulative benefits equal 18.0 points (net shortfall of 1.5 points; conditional ROI &approx; &minus;7.7%).",
+        implication: "The financial case is the TCO model: no payback from savings alone within five years. Year 2 index-point recovery is required."
+      },
+      benefits_m12: {
+        title: "Month 12 Cumulative Benefits — 8 of 10 Index Points (80%)",
+        calc: "8.0 realized &divide; 10.0 planned &times; 100 = 80% realization (2.0 index points shortfall).",
+        classif: "Reflects cost-to-serve index improvement from 100 baseline to 92 actual (vs. 90 Month 12 plan). Only cost-to-serve reduction is represented in this illustrative index-point model.",
+        implication: "Year 2 must deliver 12.0 index points (10.0 planned + 2.0 shortfall recovery) to reach 20.0 cumulative points at Month 24."
+      }
+    };
+
+    const d = details[finId] || details.forecast_m24;
+    openModal(
+      "Financial Governance Detail · Section 9.3 (Index Points)",
+      d.title,
+      `
+        <div class="modal-section">
+          <div class="modal-section-title">Calculation</div>
+          <p class="modal-text">${d.calc}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Classification &amp; Assumptions</div>
+          <p class="modal-text">${d.classif}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Financial Implications</div>
+          <p class="modal-text">${d.implication}</p>
+        </div>
+      `,
+      triggerEl
+    );
+  }
+
+  function showOverviewKPIMock(key, triggerEl) {
+    if (key === "g3") return showGateModal("G3", triggerEl);
+    if (key === "actual_spend") return showFinancialModal("spend_m12", triggerEl);
+    if (key === "forecast_cost") return showFinancialModal("forecast_m24", triggerEl);
+    if (key === "readiness") return showAllReadinessModal(triggerEl);
+    if (key === "benefits") return showFinancialModal("benefits_m12", triggerEl);
+
+    if (key === "schedule") {
+      const sched = computeScheduleMetrics();
+      openModal(
+        "Schedule Performance Reconciliation · Section 9.4 (p. 47)",
+        `Activities on Plan — ${sched.onPlanCount} / ${sched.dueByM12Count} Due by Month 12`,
+        `
+          <div class="modal-section">
+            <div class="modal-section-title">Denominator &amp; Classification Methodology</div>
+            <p class="modal-text">Of the <strong>${sched.total}</strong> roadmap activities in Section 9.4 (p. 47), <strong>${sched.dueByM12Count}</strong> are due to have started by Month 12 (Q1–Q4) and <strong>${sched.notYetDue}</strong> are scheduled for Q5–Q8 (not yet due). The four future activities are excluded from the denominator and are not classified as delayed.</p>
+          </div>
+          <div class="modal-section">
+            <div class="modal-section-title">Reconciliation Across All 11 Roadmap Activities</div>
+            <ul class="modal-list">
+              <li><strong>Completed (${sched.completed}):</strong> Programme mobilization (Q1–Q1, 100%), Resilient website (Q1–Q3, 100%).</li>
+              <li><strong>On track (${sched.onTrack}):</strong> Omnichannel service view (Q3–Q5, 40% at End Q4 — illustrative PMO milestone-based assessment).</li>
+              <li><strong>At risk (${sched.atRisk}):</strong> Remote onboarding (eKYC) (Q4–Q7, 15% — constrained by pending CBE approval at Gate G3).</li>
+              <li><strong>Behind schedule (${sched.behind}):</strong> One customer record (Q1–Q4 planned, 85%), Journey measurement (Q2–Q4 planned, 80%), Complaint deadline control (Q2–Q4 planned, 75%).</li>
+              <li><strong>Not yet due (${sched.notYetDue}):</strong> AI-supported service assistant (Q5–Q8, 0%), Data lakehouse (after Year 2, 0% — prerequisite G2 decision overdue), Embedded finance discovery (Q7–Q8, 0%), Youth proposition pilot (Q8–Q8, 0%).</li>
+            </ul>
+          </div>
+        `,
+        triggerEl
+      );
+    }
+  }
+
+  // Tooltips & Event Binding
+  function showTooltip(el, x, y) {
+    const title = el.getAttribute("data-tip-title");
+    const body = el.getAttribute("data-tip-body");
+    if (!title) return;
+    tooltipEl.innerHTML = `<strong>${title}</strong>${body}`;
+    tooltipEl.style.display = "block";
+    let left = x + 12;
+    let top = y + 12;
+    const rect = tooltipEl.getBoundingClientRect();
+    if (left + rect.width > window.innerWidth - 10) left = x - rect.width - 12;
+    if (top + rect.height > window.innerHeight - 10) top = y - rect.height - 12;
+    tooltipEl.style.left = Math.max(8, left) + "px";
+    tooltipEl.style.top = Math.max(8, top) + "px";
+  }
+
+  function hideTooltip() {
+    tooltipEl.style.display = "none";
+  }
+
+  function bindEvents() {
+    // Overview KPI Cards
+    rootEl.querySelectorAll("[data-overview-kpi]").forEach(el => {
+      el.addEventListener("click", () => showOverviewKPIMock(el.getAttribute("data-overview-kpi"), el));
+    });
+
+    // Secondary Sub-tabs in View C
+    rootEl.querySelectorAll("[data-rid-tab]").forEach(el => {
+      el.addEventListener("click", () => {
+        state.ridTab = el.getAttribute("data-rid-tab");
+        renderAll();
+      });
+    });
+
+    // Gate Cards & Gantt Gate Markers
+    rootEl.querySelectorAll("[data-gate-id]").forEach(el => {
+      const act = () => showGateModal(el.getAttribute("data-gate-id"), el);
+      el.addEventListener("click", act);
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); }
+      });
+    });
+
+    // Workstream Rows & Gantt Bars
+    rootEl.querySelectorAll("[data-ws-id]").forEach(el => {
+      const act = () => showWorkstreamModal(el.getAttribute("data-ws-id"), el);
+      el.addEventListener("click", act);
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); }
+      });
+    });
+
+    // Risk Rows
+    rootEl.querySelectorAll("[data-risk-id]").forEach(el => {
+      const act = () => showRiskModal(el.getAttribute("data-risk-id"), el);
+      el.addEventListener("click", act);
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); }
+      });
+    });
+
+    // Issue Rows & Buttons
+    rootEl.querySelectorAll("[data-issue-id]").forEach(el => {
+      const act = () => showIssueModal(el.getAttribute("data-issue-id"), el);
+      el.addEventListener("click", act);
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); }
+      });
+    });
+
+    // Decision Buttons
+    rootEl.querySelectorAll("[data-decision-id]").forEach(el => {
+      el.addEventListener("click", () => showDecisionModal(el.getAttribute("data-decision-id"), el));
+    });
+
+    // Readiness Rows
+    rootEl.querySelectorAll("[data-readiness-id]").forEach(el => {
+      el.addEventListener("click", () => showReadinessModal(el.getAttribute("data-readiness-id"), el));
+    });
+
+    // Financial KPI Cards
+    rootEl.querySelectorAll("[data-fin-id]").forEach(el => {
+      el.addEventListener("click", () => showFinancialModal(el.getAttribute("data-fin-id"), el));
+    });
+
+    // Jump to Roadmap Register button
+    const btnJump = document.getElementById("btnJumpRoadmap");
+    if (btnJump) {
+      btnJump.addEventListener("click", () => {
+        state.view = "roadmap";
+        renderAll();
+      });
+    }
+
+    // Cost Categories button
+    const btnCostCat = document.getElementById("btnCostCategories");
+    if (btnCostCat) {
+      btnCostCat.addEventListener("click", () => showFinancialModal("cost_categories", btnCostCat));
+    }
+
+    // Table Sorting
+    rootEl.querySelectorAll("th.sortable").forEach(th => {
+      th.addEventListener("click", () => {
+        const field = th.getAttribute("data-sort");
+        if (state.sortField === field) {
+          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.sortField = field;
+          state.sortDir = "asc";
+        }
+        renderAll();
+      });
+    });
+
+    // Tooltips (mouse + keyboard focus)
+    rootEl.querySelectorAll("[data-tip-title]").forEach(el => {
+      el.addEventListener("mouseenter", e => showTooltip(el, e.clientX, e.clientY));
+      el.addEventListener("mousemove", e => showTooltip(el, e.clientX, e.clientY));
+      el.addEventListener("mouseleave", hideTooltip);
+      el.addEventListener("focus", () => {
+        const r = el.getBoundingClientRect();
+        showTooltip(el, r.left + r.width / 2, r.top);
+      });
+      el.addEventListener("blur", hideTooltip);
+    });
+  }
+
+  function renderAll() {
+    hideTooltip();
+    renderFilters();
+
+    if (state.view === "roadmap") {
+      rootEl.innerHTML = buildRoadmapView();
+    } else if (state.view === "rid") {
+      rootEl.innerHTML = buildRIDView();
+    } else if (state.view === "brb") {
+      rootEl.innerHTML = buildBRBView();
+    } else {
+      rootEl.innerHTML = buildOverviewView();
+    }
+
+    labelGateReferences(rootEl);
+    bindEvents();
+  }
+
+  // Global Listeners
+  btnMethodologyEl.addEventListener("click", () => showMethodologyModal(btnMethodologyEl));
+  modalCloseBtn.addEventListener("click", closeModal);
+  modalEl.addEventListener("click", e => {
+    if (e.target === modalEl) closeModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (!modalEl.classList.contains("open")) return;
+    if (e.key === "Escape") {
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusables = modalEl.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // Initial Render
+  renderAll();
+})();
+</script>
+</body>
+</html>
